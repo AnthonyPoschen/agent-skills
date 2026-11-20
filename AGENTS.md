@@ -26,7 +26,8 @@ installers and agents to scan.
   them only when relevant.
 - Add scripts only when they make repeated or fragile work more reliable.
 - When adding a new skill folder, run `npm run link-skills` so the local
-  `~/.agents/skills/<skill-name>` entry exists before validation.
+  `~/.agents/skills/<skill-name>` entry exists before validation. The same
+  command links `~/.agents/skills` into `~/.claude/skills`.
 
 ## Validation
 

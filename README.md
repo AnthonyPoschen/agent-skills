@@ -334,6 +334,10 @@ Optional skill resources:
 npm run link-skills
 ```
 
+The same command links each entry in `~/.agents/skills` into `~/.claude/skills`.
+A symlink there is updated. A real directory with the same name stays in place.
+Set `CLAUDE_SKILLS_DIR` empty to skip the Claude links.
+
 6. Run validation:
 
 ```bash
