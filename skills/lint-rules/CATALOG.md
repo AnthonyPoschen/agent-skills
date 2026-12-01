@@ -82,3 +82,56 @@ are on `kustomize build` output of all six overlays.
 | Rule | Hits | Verdict |
 | --- | --- | --- |
 | crate-level `#![expect(clippy::too_many_lines, reason = "TODO(lint-2026-10-14): pedantic backlog")]` | 23 in genos-engine on 9 Nov 2026, unchanged since 14 Oct 2026 | Counts as a baseline and may only shrink. Count the attributes with the ratchet or grep in CI. `gpu.rs`, `lighting_cache.glsl`, and `lighting_gpu.rs` grew while these expects stayed. |
+
+## Verdict output
+
+One row per check already listed above. PASS is a recorded verdict that is only Keep. FAIL is a recorded drop. UNSURE is anything else, including tightened, scoped, warn-and-gate, baseline treatment, or no measured verdict. Repos are only those this file already names for that check.
+
+| Rule or check | What it catches | Where it's used | Verdict |
+| --- | --- | --- | --- |
+| `no-bare-todo` | Untracked TODO/FIXME/HACK | genos, genos-cli, genos-controller | PASS |
+| `nolintlint` require-explanation | A `//nolint` with no explanation | not named | UNSURE |
+| `no-error-string-match` | Branching on error text | genos | PASS |
+| `errorf-wrap-with-w` | `fmt.Errorf` wrapping without `%w` | genos-controller | PASS |
+| `no-default-http-client` | Untimed `http.DefaultClient` calls | genos, genos-controller | PASS |
+| `no-ignored-unmarshal-error` | Dropped `json.Unmarshal` errors | genos | PASS |
+| `bufio-scanner-set-buffer` | `bufio.Scanner` with no `Buffer` | genos, genos-controller | PASS |
+| `no-sleep-poll-loop` | Sleep-in-loop polling | genos, genos-cli, genos-controller | UNSURE |
+| `no-local-replace` | Local-path `replace` in go.mod | genos, genos-cli, genos-controller | PASS |
+| `errorlint` | Error wrapping and comparison mistakes | genos-cli (tests); genos, genos-cli, genos-controller | UNSURE |
+| `bodyclose` | Unclosed HTTP response bodies | genos, genos-cli, genos-controller | PASS |
+| `noctx` | Calls that drop a context | genos, genos-cli, genos-controller | UNSURE |
+| `contextcheck` | Contexts that do not flow to the call | genos, genos-cli, genos-controller | PASS |
+| `unwrap_used` / `expect_used` | Panic on `unwrap`/`expect` in library code | genos-engine | UNSURE |
+| `panic` / `todo` / `unimplemented` | Explicit panics in library code | genos-engine | UNSURE |
+| `print_stdout` / `print_stderr` / `dbg_macro` | Prints and `dbg!` in library crates | genos-engine | UNSURE |
+| `cast_possible_truncation` / `cast_possible_wrap` / `cast_sign_loss` | Silent `as` casts | genos-engine | UNSURE |
+| `disallowed_methods` `std::env::var` | Library code reading the environment | genos-engine | UNSURE |
+| `disallowed_methods` `std::thread::sleep` | Fixed `thread::sleep` | genos-engine | UNSURE |
+| `no-latest-image-tag` | `:latest` or an untagged image | six kustomize overlays (repo not named) | PASS |
+| `container-resource-limits` | Containers with no memory limit | two repos' manifests; six overlays (repos not named) | PASS |
+| kubeconform strict | Manifest schema typos | not named | UNSURE |
+| `color-no-hex` / `color-named` / `function-disallowed-list` | Hard-coded colours outside tokens | not named | UNSURE |
+| `lint/no-hex-color` | Hex in shorthands the built-in misses | not named | UNSURE |
+| `scale-unlimited/declaration-strict-value` | Colour properties that are not a token, `currentColor`, or `transparent` | not named | UNSURE |
+| `lint/no-old-scheme` | Deprecated palette token names | not named | UNSURE |
+| `lint/colors-in-theme` | Colour custom properties outside the theme file | not named | UNSURE |
+| `lint/no-placeholder-color` | Per-field `::placeholder` colours | not named | UNSURE |
+| `lint/no-clipped-heading` | Headings clipped by a fixed box or a low line-height | not named | UNSURE |
+| `lint/no-layout-animation` | Animating layout properties | not named | UNSURE |
+| `lint/unknown-token` | `var(--prefix-*)` missing from the theme file | not named | UNSURE |
+| `lint/no-page-component-css` | Component classes and raw colours in page CSS | not named | UNSURE |
+| `declaration-no-important` | `!important` | not named | UNSURE |
+| `declaration-block-no-duplicate-properties` | Repeated properties in one block | not named | UNSURE |
+| `no-duplicate-selectors` | The same selector split across blocks | not named | UNSURE |
+| `declaration-block-no-shorthand-property-overrides` | A longhand overridden by its shorthand | not named | UNSURE |
+| `property-no-unknown` | Unknown CSS properties | not named | UNSURE |
+| `declaration-property-value-allowed-list` font-size / z-index | Raw font-size and z-index | not named | UNSURE |
+| inline-color | Colours in HTML/JS style and canvas calls | not named | UNSURE |
+| svg-palette | SVG fill or stroke hex not in the theme file | not named | UNSURE |
+| `sqlclosecheck` | Unclosed `database/sql` rows or statements | not named | UNSURE |
+| `rowserrcheck` | Ignored `rows.Err` | not named | UNSURE |
+| `forbidigo` | `os.Getenv`, `fmt.Print` / `log.Fatal`, and the default HTTP client outside their allowed files | not named | UNSURE |
+| baseline / allowlist only shrinks | A baseline or allowlist that grows | genos-engine; PR #154; PR #172 | UNSURE |
+| `max-file-size` | Tracked files over a byte ceiling | genos-engine (`crates/render/src/gpu.rs`, `shaders/lighting_cache.glsl`, `src/lighting_gpu.rs`) | UNSURE |
+| `clippy::too_many_lines` crate-level expects | A `too_many_lines` allow that is really a baseline | genos-engine (`gpu.rs`, `lighting_cache.glsl`, `lighting_gpu.rs`) | UNSURE |
