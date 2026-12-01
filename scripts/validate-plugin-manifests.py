@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Cursor and Copilot plugin manifests and their skill paths."""
+"""Check Cursor, Copilot, and Claude Code plugin manifests and their skill paths."""
 
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ CURSOR_PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
 CURSOR_MARKETPLACE = ROOT / ".cursor-plugin" / "marketplace.json"
 COPILOT_PLUGIN = ROOT / "plugin.json"
 COPILOT_MARKETPLACE = ROOT / ".github" / "plugin" / "marketplace.json"
+CLAUDE_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+CLAUDE_MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
 
 AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 
@@ -238,6 +240,69 @@ def validate_copilot(errors: list[str], repo_skills: set[str]) -> None:
     )
 
 
+def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
+    plugin = load_json(CLAUDE_PLUGIN, errors)
+    marketplace = load_json(CLAUDE_MARKETPLACE, errors)
+    if not plugin or not marketplace:
+        return
+
+    require_name(plugin, CLAUDE_PLUGIN, errors)
+    cursor = load_json(CURSOR_PLUGIN, errors)
+    for field in ("version", "description"):
+        if cursor and plugin.get(field) != cursor.get(field):
+            fail(
+                errors,
+                f"{CLAUDE_PLUGIN.relative_to(ROOT)}: {field} must match {CURSOR_PLUGIN.relative_to(ROOT)}",
+            )
+
+    skills = plugin.get("skills")
+    if skills != "./skills/":
+        fail(
+            errors,
+            f"{CLAUDE_PLUGIN.relative_to(ROOT)}: skills must be './skills/' (Claude Code paths start with ./)",
+        )
+    else:
+        check_listed_skills(
+            ["./skills/"],
+            ROOT,
+            str(CLAUDE_PLUGIN.relative_to(ROOT)),
+            repo_skills,
+            errors,
+        )
+
+    if marketplace.get("name") != PLUGIN_NAME:
+        fail(errors, f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: name must be '{PLUGIN_NAME}'")
+    owner = marketplace.get("owner")
+    if not isinstance(owner, dict) or not owner.get("name"):
+        fail(errors, f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: owner.name is required")
+
+    plugins = marketplace.get("plugins")
+    if not isinstance(plugins, list) or not plugins:
+        fail(errors, f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: plugins must be a non-empty array")
+        return
+
+    entry = next((item for item in plugins if isinstance(item, dict) and item.get("name") == PLUGIN_NAME), None)
+    if entry is None:
+        fail(errors, f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: missing plugin entry '{PLUGIN_NAME}'")
+        return
+
+    source = entry.get("source")
+    if source != "./":
+        fail(
+            errors,
+            f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: plugin source must be './' (the marketplace root)",
+        )
+        return
+
+    plugin_root = (ROOT / source).resolve()
+    manifest = plugin_root / ".claude-plugin" / "plugin.json"
+    if manifest.resolve() != CLAUDE_PLUGIN.resolve():
+        fail(
+            errors,
+            f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: source {source!r} does not resolve to {CLAUDE_PLUGIN.relative_to(ROOT)}",
+        )
+
+
 def main() -> int:
     errors: list[str] = []
     repo_skills = skill_dirs(ROOT / "skills")
@@ -246,6 +311,7 @@ def main() -> int:
 
     validate_cursor(errors, repo_skills)
     validate_copilot(errors, repo_skills)
+    validate_claude(errors, repo_skills)
 
     if errors:
         print("Plugin manifest validation failed:", file=sys.stderr)
@@ -254,7 +320,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Plugin manifest validation passed ({len(repo_skills)} skills in Cursor and Copilot manifests)."
+        f"Plugin manifest validation passed ({len(repo_skills)} skills in Cursor, Copilot, and Claude Code manifests)."
     )
     return 0
 

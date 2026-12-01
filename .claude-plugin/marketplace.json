@@ -1,0 +1,17 @@
+{
+  "name": "apstack",
+  "owner": {
+    "name": "Anthony Poschen"
+  },
+  "metadata": {
+    "description": "Marketplace for the apstack plugin (Anthony Poschen's agent skills)."
+  },
+  "plugins": [
+    {
+      "name": "apstack",
+      "source": "./",
+      "description": "Anthony Poschen's reusable agent skills: coding, frontend design, context management, git, release, writing, and more.",
+      "version": "2026.10.15"
+    }
+  ]
+}

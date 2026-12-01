@@ -211,6 +211,21 @@ Publishing `apstack` into `github/awesome-copilot` or another org marketplace
 is manual. Registering this repository with
 `copilot plugin marketplace add` is enough for CLI and cloud-agent installs.
 
+## Claude Code plugin (`apstack`)
+
+The same `skills/` tree is the Claude Code plugin.
+`.claude-plugin/plugin.json` sets `"skills": "./skills/"`.
+`.claude-plugin/marketplace.json` lives beside it and lists the plugin with
+`"source": "./"`.
+
+```text
+/plugin marketplace add AnthonyPoschen/agent-skills
+/plugin install apstack@apstack
+```
+
+Install steps, `/context` checks, and trimming `~/.claude/skills` are in
+[docs/claude-code.md](docs/claude-code.md).
+
 ## Shared MCP config
 
 Cross-machine MCP server definitions live in `config/mcp/`. Cua Driver is
