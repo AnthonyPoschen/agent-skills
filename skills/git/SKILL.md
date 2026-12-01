@@ -8,8 +8,9 @@ description: >
   a repo, or clean up merged worktrees, or says "make sure its in a worktree"
   or "in a new worktree / branch" (git-worktree). Use when an open pull
   request is behind its base and needs to be brought up to date. Use when
-  preparing, publishing, or correcting a release, changelog, release notes,
-  version, or tag (release).
+  merging a pull request, or when CI stays red because a lint or CI rule
+  looks wrong. Use when preparing, publishing, or correcting a release,
+  changelog, release notes, version, or tag (release).
 ---
 
 # Git
@@ -23,7 +24,8 @@ Load only the reference for the current step.
   Assisted-by trailer: read [commit](./references/commit.md).
 - Cloning or forking a repo, creating, syncing, or retiring a worktree, or
   isolating a change on a branch, or bringing an open pull request up to
-  date with its base: read [worktree](./references/worktree.md).
+  date with its base, or merging a pull request: read
+  [worktree](./references/worktree.md).
   Its lifecycle script is `<skill-path>/scripts/worktree-lifecycle.sh`.
   Clone into `~/git/<provider>/<user>/<repo>`; do not
   `gh repo fork --clone` into the current directory.
