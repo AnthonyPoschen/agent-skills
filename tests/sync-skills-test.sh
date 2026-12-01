@@ -17,13 +17,14 @@ setup() {
   git init -q --bare remote.git
   git clone -q remote.git seed 2>/dev/null; cd seed
   cp "$ROOT/package.json" "$ROOT/plugin.json" .
-  mkdir -p scripts .cursor-plugin .github/plugin
+  mkdir -p scripts .cursor-plugin .github/plugin .claude-plugin
   cp "$ROOT/scripts/validate-skills.py" "$ROOT/scripts/validate-plugin-manifests.py" \
     "$ROOT/scripts/validate-third-party-pins.py" scripts/
   cp -a "$ROOT/third-party" third-party
   mkdir -p skills
   cp "$ROOT/.cursor-plugin/plugin.json" "$ROOT/.cursor-plugin/marketplace.json" .cursor-plugin/
   cp "$ROOT/.github/plugin/marketplace.json" .github/plugin/
+  cp "$ROOT/.claude-plugin/plugin.json" "$ROOT/.claude-plugin/marketplace.json" .claude-plugin/
   printf '# excluded\nbotonly\ntrailofbits-review\n' > sync-exclude.txt
   skill skills/alpha; skill skills/beta
   git add -A; git commit -qm init; git push -q origin master; cd ..
