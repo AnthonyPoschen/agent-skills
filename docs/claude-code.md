@@ -38,19 +38,22 @@ Claude Code puts each model-invocable skill's name and description into the
 prompt on every turn. The skill body loads only when that skill runs. Run
 `/context` in a session to see how much of that text is in the window.
 
-Read the Skills row under estimated usage by category. That row is the skill
-names and descriptions Claude can choose from. Scroll to the per-skill
-breakdown for each skill's estimate. In fullscreen mode the breakdown is
-collapsed; run `/context all` to expand it.
+`/context` breaks the window down by category, including skills, and shows
+whether skill descriptions are present. The skills section includes bundled
+skills. In fullscreen mode the per-item breakdown is collapsed; run
+`/context all` to expand it
+([Debug your configuration](https://code.claude.com/docs/en/debug-your-config)).
 
 On zanven-pc, `~/.claude/skills` held 64 skills whose descriptions added up
-to about 20,000 characters. That listing crowds out the skills that matter:
-Claude Code keeps a description budget, and descriptions that do not fit are
-dropped for the skills used least often. A skill whose description is dropped
-is still invocable by name.
+to about 20,000 characters. That listing crowds out the skills that matter.
 
-`claude plugin details apstack@apstack` prints an Always-on token line for an
-installed plugin and a row per component.
+For an installed plugin, `claude plugin details apstack@apstack` prints a
+component inventory and a projected token cost. The `Always-on` line under
+`Projected token cost` is the tokens the plugin's skill, agent, and command
+names and descriptions add to every session where it is enabled. The
+per-component rows split that always-on share from the on-invoke cost
+([Measure plugin cost and usage](https://code.claude.com/docs/en/plugins/measure),
+[Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference)).
 
 ## Trim `~/.claude/skills`
 
@@ -62,48 +65,46 @@ User skills and symlinks in `~/.claude/skills` load beside the plugin. After
 description budget. Trim the directory so the plugin is the copy that reaches
 the model.
 
-For each skill below, either make it manual-only or unlink it.
+For a skill whose `SKILL.md` you maintain, set `disable-model-invocation: true`
+in its frontmatter. That keeps the slash command and keeps the description
+out of the prompt.
 
-Manual-only keeps the slash command and keeps the description out of the
-prompt. In a skill you maintain, set `disable-model-invocation: true` in the
-`SKILL.md` frontmatter. For a skill you do not maintain, set `skillOverrides`
-in Claude Code settings to the same effect and leave the file unchanged.
-Unlink removes the entry from `~/.claude/skills` (the file it points at stays
-where it is).
+`skillOverrides` is a documented Claude Code setting for a skill whose file
+you leave unchanged. A value of `"user-invocable-only"` hides that skill from
+Claude and keeps it in the `/` menu. It applies to personal and project
+skills. It does not apply to skills a plugin provides
+([Extend Claude with skills](https://code.claude.com/docs/en/skills),
+[Settings reference](https://code.claude.com/docs/en/settings-reference)).
+Clerk and Omarchy skills linked under `~/.claude/skills` are third-party
+copies. Unlink those entries. Leave their files in place.
 
 ### Clerk skills
 
-Make these six manual-only, or unlink them from `~/.claude/skills`:
+List every Clerk entry, then unlink each one:
 
-- `clerk`
-- `clerk-cli`
-- `clerk-setup`
-- `clerk-custom-ui`
-- `clerk-migrate`
-- `clerk-backend-api`
+```bash
+ls -d ~/.claude/skills/clerk*
+```
 
 ### Omarchy extras
 
-Keep the core `omarchy` skill linked. Make the other `omarchy-*` skills
-manual-only, or unlink them. They come from
-`/usr/share/omarchy/default/agents/skills`:
+Keep the core `omarchy` skill. Unlink every other `omarchy-*` entry:
 
-- `omarchy-make-game`
-- `omarchy-make-plugin`
-- `omarchy-make-app`
-- `omarchy-make-theme`
-- `omarchy-contribute`
-- `omarchy-diagnose-crash`
+```bash
+ls -d ~/.claude/skills/omarchy ~/.claude/skills/omarchy-*
+```
 
-Also remove these three broken entries. `diagnose-crash` and `omarchy-app`
-are leftover names (the current skills are `omarchy-diagnose-crash` and
-`omarchy-make-app`). `test` has no `SKILL.md`, so Claude Code cannot load it.
+The extra `omarchy-*` skills come from
+`/usr/share/omarchy/default/agents/skills`.
+
+### Broken entries
+
+`diagnose-crash`, `omarchy-app`, and `test` are known broken entries. `test`
+has no `SKILL.md`. Run `ls -l` first. Unlink an entry only when its target is
+missing or it has no `SKILL.md`.
 
 ```bash
 ls -l ~/.claude/skills/diagnose-crash ~/.claude/skills/omarchy-app ~/.claude/skills/test
-unlink ~/.claude/skills/diagnose-crash
-unlink ~/.claude/skills/omarchy-app
-unlink ~/.claude/skills/test
 ```
 
 Confirm the directory afterward with `ls -l ~/.claude/skills` and a fresh
