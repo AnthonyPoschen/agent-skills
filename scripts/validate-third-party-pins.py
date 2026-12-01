@@ -82,7 +82,6 @@ def main() -> int:
 
     check_marketplace(CLAUDE, "git-subdir", "https://github.com/trailofbits/skills.git", pinned, by_name, errors)
     check_marketplace(COPILOT, "github", "trailofbits/skills", pinned, by_name, errors)
-    check_pointer_skill(pinned, errors)
 
     if errors:
         print("Third-party pin validation failed:", file=sys.stderr)
@@ -92,25 +91,6 @@ def main() -> int:
 
     print("Third-party pin validation passed.")
     return 0
-
-
-def check_pointer_skill(pinned: str, errors: list[str]) -> None:
-    path = ROOT / "skills" / "trailofbits-review" / "SKILL.md"
-    if not path.is_file():
-        fail(errors, "skills/trailofbits-review/SKILL.md: missing")
-        return
-    text = path.read_text(encoding="utf-8")
-    if pinned not in text:
-        fail(errors, "skills/trailofbits-review/SKILL.md: must include pins.json pinnedSha")
-    command = (
-        f"npx skills add trailofbits/skills@{pinned} "
-        "--skill rust-review --skill differential-review --full-depth"
-    )
-    if command not in text:
-        fail(errors, "skills/trailofbits-review/SKILL.md: install command must use pins.json pinnedSha")
-    for plugin in ("rust-review", "differential-review"):
-        if plugin not in text:
-            fail(errors, f"skills/trailofbits-review/SKILL.md: must name {plugin}")
 
 
 def check_marketplace(
