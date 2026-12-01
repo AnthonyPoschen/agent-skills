@@ -29,9 +29,10 @@ unset CLAUDE_SKILLS_DIR
 mkdir -p "$AGENT_SKILLS_SRC/alpha" "$AGENT_SKILLS_SRC/beta" "$HOME/.agents/skills/extra"
 mkdir -p "$HOME/.agents/skills/kept" "$HOME/.claude/skills/kept"
 printf 'real\n' > "$HOME/.claude/skills/kept/SKILL.md"
-ln -s /tmp/elsewhere "$HOME/.claude/skills/alpha"
+elsewhere=$(mktemp -d)
+ln -s "$elsewhere" "$HOME/.claude/skills/alpha"
 ln -s "$HOME/.agents/skills/gone" "$HOME/.claude/skills/gone"
-ln -s /tmp/elsewhere "$HOME/.claude/skills/other"
+ln -s "$elsewhere" "$HOME/.claude/skills/other"
 
 out=$(sh "$LINK" 2>&1)
 printf '%s\n' "$out"
@@ -41,7 +42,7 @@ assert_link "$HOME/.agents/skills/beta" "$AGENT_SKILLS_SRC/beta"
 assert_link "$HOME/.claude/skills/alpha" "$HOME/.agents/skills/alpha"
 assert_link "$HOME/.claude/skills/beta" "$HOME/.agents/skills/beta"
 assert_link "$HOME/.claude/skills/extra" "$HOME/.agents/skills/extra"
-assert_link "$HOME/.claude/skills/other" /tmp/elsewhere
+assert_link "$HOME/.claude/skills/other" "$elsewhere"
 [ -d "$HOME/.claude/skills/kept" ] && [ ! -L "$HOME/.claude/skills/kept" ] || fail "kept directory was replaced"
 [ ! -e "$HOME/.claude/skills/gone" ] || fail "stale claude link remains"
 printf '%s\n' "$out" | grep -q "Skipping existing non-symlink skill: $HOME/.claude/skills/kept" || fail "missing skip message"

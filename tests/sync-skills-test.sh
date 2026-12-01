@@ -21,9 +21,7 @@ setup() {
   cp "$ROOT/scripts/validate-skills.py" "$ROOT/scripts/validate-plugin-manifests.py" \
     "$ROOT/scripts/validate-third-party-pins.py" scripts/
   cp -a "$ROOT/third-party" third-party
-  # pins validation reads the pointer skill; the fixture must carry it too.
   mkdir -p skills
-  cp -a "$ROOT/skills/trailofbits-review" skills/
   cp "$ROOT/.cursor-plugin/plugin.json" "$ROOT/.cursor-plugin/marketplace.json" .cursor-plugin/
   cp "$ROOT/.github/plugin/marketplace.json" .github/plugin/
   printf '# excluded\nbotonly\ntrailofbits-review\n' > sync-exclude.txt
