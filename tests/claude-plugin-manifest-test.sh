@@ -58,3 +58,16 @@ echo "PASS omitted skills key"
 
 python3 "$VALIDATE" >/dev/null
 echo "PASS repo manifests"
+
+# SessionStart hook: present in this repo, valid, and prints the short reminder.
+HOOKS="$ROOT/hooks/hooks.json"
+START="$ROOT/hooks/session-start.sh"
+CONTEXT="$ROOT/hooks/session-start-context.md"
+[ -f "$HOOKS" ] || { echo "FAIL missing hooks/hooks.json"; exit 1; }
+[ -x "$START" ] || { echo "FAIL hooks/session-start.sh is not executable"; exit 1; }
+[ -f "$CONTEXT" ] || { echo "FAIL missing hooks/session-start-context.md"; exit 1; }
+python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$HOOKS"
+hook_out=$("$START")
+printf '%s\n' "$hook_out" | grep -q '1% sure' || { echo "FAIL session-start hook did not print the skills-first reminder"; echo "$hook_out"; exit 1; }
+printf '%s\n' "$hook_out" | grep -q 'Skill tool' || { echo "FAIL session-start hook did not mention the Skill tool"; echo "$hook_out"; exit 1; }
+echo "PASS session-start hook"

@@ -277,6 +277,33 @@ def repeats_default_skills_dir(root: Path, value: object) -> bool:
     return False
 
 
+def validate_claude_hooks(errors: list[str]) -> None:
+    """If hooks/hooks.json is present, require a SessionStart command hook."""
+    hooks_path = ROOT / "hooks" / "hooks.json"
+    if not hooks_path.is_file():
+        return
+    data = load_json(hooks_path, errors)
+    if not data:
+        return
+    hooks = data.get("hooks")
+    if not isinstance(hooks, dict):
+        fail(errors, "hooks/hooks.json: top-level 'hooks' object is required")
+        return
+    session_start = hooks.get("SessionStart")
+    if not isinstance(session_start, list) or not session_start:
+        fail(errors, "hooks/hooks.json: hooks.SessionStart must be a non-empty array")
+        return
+    found = False
+    for group in session_start:
+        if not isinstance(group, dict):
+            continue
+        for hook in group.get("hooks") or []:
+            if isinstance(hook, dict) and hook.get("type") == "command" and hook.get("command"):
+                found = True
+    if not found:
+        fail(errors, "hooks/hooks.json: SessionStart must include a command hook")
+
+
 def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
     plugin = load_json(CLAUDE_PLUGIN, errors)
     marketplace = load_json(CLAUDE_MARKETPLACE, errors)
@@ -335,6 +362,8 @@ def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
             errors,
             f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: source {source!r} does not resolve to {CLAUDE_PLUGIN.relative_to(ROOT)}",
         )
+
+    validate_claude_hooks(errors)
 
 
 def main(argv: list[str] | None = None) -> int:
