@@ -8,6 +8,13 @@ always-on description cost. `.claude-plugin/marketplace.json` lists the plugin
 with `"source": "./"`, the repository root. There is no second copy of the
 skills, and other repositories should not vendor them.
 
+When you work in this repository, the root `CLAUDE.md` imports
+`@AGENTS.md`, which is the source of truth for project instructions
+([How Claude remembers your project](https://code.claude.com/docs/en/memory)).
+A `CLAUDE.md` at the plugin root is not loaded as plugin context in other
+projects, so `hooks/hooks.json` registers a SessionStart hook that injects a
+short skills-first reminder when apstack is enabled.
+
 Field names follow the Claude Code plugin manifest and marketplace references:
 <https://code.claude.com/docs/en/plugins/manifest-reference> and
 <https://code.claude.com/docs/en/plugins/marketplace-reference>.
