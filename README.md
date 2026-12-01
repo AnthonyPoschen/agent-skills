@@ -9,6 +9,7 @@ npx skills add anthonyposchen/agent-skills --list
 npx skills add anthonyposchen/agent-skills --skill coding
 npx skills add anthonyposchen/agent-skills --skill act-within-scope
 npx skills add anthonyposchen/agent-skills --skill context-management
+npx skills add anthonyposchen/agent-skills --skill create-verification-skill
 npx skills add anthonyposchen/agent-skills --skill build-files
 npx skills add anthonyposchen/agent-skills --skill domain-modeling
 npx skills add anthonyposchen/agent-skills --skill docx
@@ -17,14 +18,18 @@ npx skills add anthonyposchen/agent-skills --skill git
 npx skills add anthonyposchen/agent-skills --skill encode-lessons
 npx skills add anthonyposchen/agent-skills --skill handoff
 npx skills add anthonyposchen/agent-skills --skill experience-first
+npx skills add anthonyposchen/agent-skills --skill eyes-on
 npx skills add anthonyposchen/agent-skills --skill flux
 npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill lint-rules
+npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
+npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
 npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
@@ -37,6 +42,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `act-within-scope` | Make reversible progress within scope without waiting on ordinary execution decisions. |
 | `coding` | Coding, refactor, review, debugging, and design-task guardrails for clean, idiomatic, maintainable code. Includes comment audits (no-comments) and type-system discipline. |
 | `context-management` | Keep large investigations and multi-phase work focused with targeted reads, compact handoffs, and bounded delegation. |
+| `create-verification-skill` | Create a project-local verification skill and feature map to launch, drive, and prove UI, CLI, or service behavior. |
 | `build-files` | Build files: secure multi-stage Dockerfiles (scratch-first, non-root, Docker as CI source of truth) and Makefile targets that validate required variables. |
 | `docx` | Create or edit Word files (`.docx`, `.dotx`). Vendored Anthropic skill, Apache-2.0. |
 | `domain-modeling` | Sharpen domain terminology and ADRs; optionally refresh short living alignment docs when the repo declares them. |
@@ -45,12 +51,14 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `encode-lessons` | Turn recurring corrections and preventable mistakes into the smallest durable guard. Capture one verified lesson, or refresh existing lessons for staleness. |
 | `handoff` | Brief a fresh agent or cloud agent with a short pointer-first handoff, or resume only the named handoff. |
 | `experience-first` | Keep product, interface, and API decisions focused on the consumer's core workflow. |
+| `eyes-on` | Look at a rendered change the way a person would before calling it done; save and read screenshots of the running surface. |
 | `flux` | FluxCD GitOps: GitHub Actions to GHCR image automation (tags, policies, rollout diagnostics) and Kustomize base/overlay repo layouts. |
 | `grill-with-docs` | Relentless design interview that drives domain-modeling so GLOSSARY.md/ADRs (and declared living shorts) stay current. |
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
 | `in-your-own-words` | Restate the user goal, problem, constraints, and done check in plain words before non-trivial work. |
 | `lint-rules` | Shared custom lint rules for Go, Rust, Kubernetes and CSS, each with a failing example, plus how to write and contribute new ones. |
+| `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
 | `skill-evaluation` | Evidence based comparison of agent skill triggering and task outcomes using realistic prompts and blinded review. |
 | `writing` | Prose for people: ASD-STE100 Simplified Technical English for every reply, plus plain English guidance for docs, READMEs, RFCs, PR descriptions, and release notes. |
@@ -73,6 +81,7 @@ Install a specific skill:
 npx skills add anthonyposchen/agent-skills --skill coding
 npx skills add anthonyposchen/agent-skills --skill act-within-scope
 npx skills add anthonyposchen/agent-skills --skill context-management
+npx skills add anthonyposchen/agent-skills --skill create-verification-skill
 npx skills add anthonyposchen/agent-skills --skill build-files
 npx skills add anthonyposchen/agent-skills --skill domain-modeling
 npx skills add anthonyposchen/agent-skills --skill docx
@@ -81,14 +90,19 @@ npx skills add anthonyposchen/agent-skills --skill git
 npx skills add anthonyposchen/agent-skills --skill encode-lessons
 npx skills add anthonyposchen/agent-skills --skill handoff
 npx skills add anthonyposchen/agent-skills --skill experience-first
+npx skills add anthonyposchen/agent-skills --skill eyes-on
 npx skills add anthonyposchen/agent-skills --skill flux
 npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill lint-rules
+npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
+npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
+npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
 ```
@@ -295,6 +309,11 @@ skills/
     *.md reference files, validators, report-schema.json
   in-your-own-words/
     SKILL.md
+  lint-rules/
+    SKILL.md
+    CATALOG.md
+    rules/
+    scripts/
   maintain-verification-skill/
     SKILL.md
   pdf/
@@ -317,6 +336,8 @@ skills/
     LICENSE.txt
     NOTICE
     scripts/
+  test-behavior-not-implementation/
+    SKILL.md
   test-audit/
     SKILL.md
     references/
