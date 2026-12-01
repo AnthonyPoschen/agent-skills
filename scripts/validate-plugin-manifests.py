@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_ROOT = Path(__file__).resolve().parents[1]
+ROOT = SCRIPT_ROOT
 PLUGIN_NAME = "apstack"
 
 CURSOR_PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
@@ -240,6 +241,42 @@ def validate_copilot(errors: list[str], repo_skills: set[str]) -> None:
     )
 
 
+def bind_root(root: Path) -> None:
+    global ROOT, CURSOR_PLUGIN, CURSOR_MARKETPLACE, COPILOT_PLUGIN, COPILOT_MARKETPLACE
+    global CLAUDE_PLUGIN, CLAUDE_MARKETPLACE
+    ROOT = root.resolve()
+    CURSOR_PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
+    CURSOR_MARKETPLACE = ROOT / ".cursor-plugin" / "marketplace.json"
+    COPILOT_PLUGIN = ROOT / "plugin.json"
+    COPILOT_MARKETPLACE = ROOT / ".github" / "plugin" / "marketplace.json"
+    CLAUDE_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+    CLAUDE_MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
+
+
+def repeats_default_skills_dir(root: Path, value: object) -> bool:
+    """True when a Claude skills value names the default skills/ directory.
+
+    Claude Code always scans skills/ and adds manifest paths on top. Listing
+    that same directory registers each skill twice.
+    """
+    if isinstance(value, str):
+        raw_paths: list[object] = [value]
+    elif isinstance(value, list):
+        raw_paths = list(value)
+    else:
+        return False
+    default = (root / "skills").resolve()
+    for raw in raw_paths:
+        if not isinstance(raw, str) or raw.startswith("/") or ".." in Path(raw).parts:
+            continue
+        try:
+            if (root / raw).resolve() == default:
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
     plugin = load_json(CLAUDE_PLUGIN, errors)
     marketplace = load_json(CLAUDE_MARKETPLACE, errors)
@@ -255,20 +292,17 @@ def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
                 f"{CLAUDE_PLUGIN.relative_to(ROOT)}: {field} must match {CURSOR_PLUGIN.relative_to(ROOT)}",
             )
 
-    skills = plugin.get("skills")
-    if skills != "./skills/":
+    label = str(CLAUDE_PLUGIN.relative_to(ROOT))
+    if "skills" not in plugin:
+        check_listed_skills(["skills"], ROOT, label, repo_skills, errors)
+    elif repeats_default_skills_dir(ROOT, plugin.get("skills")):
         fail(
             errors,
-            f"{CLAUDE_PLUGIN.relative_to(ROOT)}: skills must be './skills/' (Claude Code paths start with ./)",
+            f"{label}: remove skills; Claude Code already scans skills/ and listing it registers those skills twice",
         )
     else:
-        check_listed_skills(
-            ["./skills/"],
-            ROOT,
-            str(CLAUDE_PLUGIN.relative_to(ROOT)),
-            repo_skills,
-            errors,
-        )
+        extra = as_path_list(plugin.get("skills"), label, errors)
+        check_listed_skills(["skills", *extra], ROOT, label, repo_skills, errors)
 
     if marketplace.get("name") != PLUGIN_NAME:
         fail(errors, f"{CLAUDE_MARKETPLACE.relative_to(ROOT)}: name must be '{PLUGIN_NAME}'")
@@ -303,7 +337,19 @@ def validate_claude(errors: list[str], repo_skills: set[str]) -> None:
         )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    root = SCRIPT_ROOT
+    if argv and argv[0] == "--root":
+        if len(argv) != 2:
+            print("usage: validate-plugin-manifests.py [--root DIR]", file=sys.stderr)
+            return 2
+        root = Path(argv[1])
+    elif argv:
+        print("usage: validate-plugin-manifests.py [--root DIR]", file=sys.stderr)
+        return 2
+    bind_root(root)
+
     errors: list[str] = []
     repo_skills = skill_dirs(ROOT / "skills")
     if not repo_skills:
