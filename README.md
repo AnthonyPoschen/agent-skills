@@ -224,8 +224,10 @@ is manual. Registering this repository with
 
 ## Claude Code plugin (`apstack`)
 
-The same `skills/` tree is the Claude Code plugin.
-`.claude-plugin/plugin.json` sets `"skills": "./skills/"`.
+The same `skills/` tree is the Claude Code plugin. Claude Code scans
+`skills/` on its own. `.claude-plugin/plugin.json` leaves `skills` unset,
+because that field is added to the default scan and listing `./skills/`
+registers every skill a second time.
 `.claude-plugin/marketplace.json` lives beside it and lists the plugin with
 `"source": "./"`.
 

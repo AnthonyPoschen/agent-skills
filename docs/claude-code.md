@@ -1,10 +1,12 @@
 # Claude Code plugin (`apstack`)
 
 Install `apstack` as a Claude Code plugin. Skills stay in this repository's
-`skills/` directory. `.claude-plugin/plugin.json` sets `"skills": "./skills/"`.
-`.claude-plugin/marketplace.json` lists the plugin with `"source": "./"`, the
-repository root. There is no second copy of the skills, and other repositories
-should not vendor them.
+`skills/` directory, which Claude Code scans by default. Do not set `skills`
+in `.claude-plugin/plugin.json`. That field adds directories to the default
+scan, so `"skills": "./skills/"` registers every skill twice and doubles the
+always-on description cost. `.claude-plugin/marketplace.json` lists the plugin
+with `"source": "./"`, the repository root. There is no second copy of the
+skills, and other repositories should not vendor them.
 
 Field names follow the Claude Code plugin manifest and marketplace references:
 <https://code.claude.com/docs/en/plugins/manifest-reference> and
