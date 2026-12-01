@@ -21,7 +21,6 @@ npx skills add anthonyposchen/agent-skills --skill flux
 npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
-npx skills add anthonyposchen/agent-skills --skill trailofbits-review
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
@@ -50,7 +49,6 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `grill-with-docs` | Relentless design interview that drives domain-modeling so GLOSSARY.md/ADRs (and declared living shorts) stay current. |
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
-| `trailofbits-review` | **Manual only** (`/trailofbits-review`). Pointer to pinned Trail of Bits `rust-review` and `differential-review`. The CC-BY-SA-4.0 text stays upstream. |
 | `in-your-own-words` | Restate the user goal, problem, constraints, and done check in plain words before non-trivial work. |
 | `lint-rules` | Shared custom lint rules for Go, Rust, Kubernetes and CSS, each with a failing example, plus how to write and contribute new ones. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
@@ -87,7 +85,6 @@ npx skills add anthonyposchen/agent-skills --skill flux
 npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
-npx skills add anthonyposchen/agent-skills --skill trailofbits-review
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
@@ -146,8 +143,8 @@ Listing `apstack` on the public Cursor Marketplace
 installable from GitHub without that listing.
 
 `disable-model-invocation: true` stays in each skill's `SKILL.md`
-(`security-audit`, `grill-with-docs`, `trailofbits-review`). Cursor honours it: the model does not
-auto-load those skills, and `/security-audit`, `/grill-with-docs`, or `/trailofbits-review` still
+(`security-audit`, `grill-with-docs`, `renderdoc-gpu-debug`). Cursor honours it: the model does not
+auto-load those skills, and `/security-audit`, `/grill-with-docs`, or `/renderdoc-gpu-debug` still
 works. The plugin manifest includes every skill. There is no exclude list.
 
 ## GitHub Copilot plugin (`apstack`)
@@ -296,8 +293,6 @@ skills/
     SKILL.md
     LICENSE-UPSTREAM
     *.md reference files, validators, report-schema.json
-  trailofbits-review/
-    SKILL.md
   in-your-own-words/
     SKILL.md
   maintain-verification-skill/
@@ -402,7 +397,7 @@ Grok Bot routine. Surface `FLAG` lines to Anthony.
 ## Manual-only skills
 
 Some skills set `disable-model-invocation: true` so agents do not auto-load them.
-Invoke them by name (for example `/security-audit` or `/trailofbits-review`).
+Invoke them by name (for example `/security-audit` or `/grill-with-docs`).
 
 | Harness | Honours manual-only? | How |
 | --- | --- | --- |
@@ -437,12 +432,6 @@ Upstream repository: [trailofbits/skills](https://github.com/trailofbits/skills)
 Attribution is in the pin file. `rust-review` is by Andrea Cappa (Aptos Labs)
 and Paweł Płatek (Trail of Bits). `differential-review` is by Omar Inuwa
 (Trail of Bits).
-
-`/trailofbits-review` is a first-party manual pointer for genos-engine (Rust,
-unsafe, GPU, and FFI) and for security-sensitive pull request diffs. It tells
-the agent to install the pinned plugin. It does not include the upstream audit
-text. These audits are heavy and token-costly, so the skill sets
-`disable-model-invocation: true`.
 
 Install the upstream plugins at that commit. Do not follow `main`.
 

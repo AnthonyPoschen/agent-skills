@@ -19,8 +19,9 @@ changing or reviewing one, and when sweeping tests that are already there. It
 runs with the coding skill.
 
 The coding skill owns what a worthwhile test protects and how to prove it: the
-Tests section of its `references/principles.md`, the kind of check in
-`references/verification.md`, and invariant checks in `references/assertions.md`.
+Tests section of its [principles reference](../coding/references/principles.md),
+the kind of check in [verification](../coding/references/verification.md), and
+invariant checks in [assertions](../coding/references/assertions.md).
 Read those when they are not already loaded. Do not restate them here.
 
 Use the authoring gate for a test this task is about to add or rewrite. Use a
