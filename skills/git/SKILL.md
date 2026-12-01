@@ -6,9 +6,10 @@ description: >
   each completed phase of sequenced work (git-commit-workflow). Use when the
   user asks to work in a worktree, isolate a change on a branch, clone or fork
   a repo, or clean up merged worktrees, or says "make sure its in a worktree"
-  or "in a new worktree / branch" (git-worktree). Use when preparing,
-  publishing, or correcting a release, changelog, release notes, version, or
-  tag (release).
+  or "in a new worktree / branch" (git-worktree). Use when an open pull
+  request is behind its base and needs to be brought up to date. Use when
+  preparing, publishing, or correcting a release, changelog, release notes,
+  version, or tag (release).
 ---
 
 # Git
@@ -21,7 +22,8 @@ Load only the reference for the current step.
 - Committing, staging, splitting commits, commit messages, or the
   Assisted-by trailer: read [commit](./references/commit.md).
 - Cloning or forking a repo, creating, syncing, or retiring a worktree, or
-  isolating a change on a branch: read [worktree](./references/worktree.md).
+  isolating a change on a branch, or bringing an open pull request up to
+  date with its base: read [worktree](./references/worktree.md).
   Its lifecycle script is `<skill-path>/scripts/worktree-lifecycle.sh`.
   Clone into `~/git/<provider>/<user>/<repo>`; do not
   `gh repo fork --clone` into the current directory.

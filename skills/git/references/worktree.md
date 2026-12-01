@@ -101,6 +101,22 @@ Hosted Git providers cannot run a command on this machine when a pull request is
 merged remotely. When an agent learns about that merge, it must run the cleanup
 step above; the fetch in that command makes remote merges visible locally.
 
+## Bring an open PR up to date with its base
+
+When an open pull request is behind its base and the job is only to catch it
+up, update the branch on GitHub first. Most of these need no judgement: GitHub
+can do it server-side.
+
+```text
+gh pr update-branch <pr> --rebase -R <owner/repo>
+```
+
+Drop `--rebase` when that repo updates branches with merge commits. If the
+command succeeds, wait for CI and stop. Do not rebase locally, and do not
+launch or follow up a cloud agent just to rebase a conflict-free branch. Only
+when the command reports a conflict, rebase locally, or hand the conflict to a
+coding agent and name the conflicting files.
+
 ## Safety
 
 - Preserve existing worktrees, branches, and uncommitted changes. Do not use
