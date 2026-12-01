@@ -117,6 +117,20 @@ launch or follow up a cloud agent just to rebase a conflict-free branch. Only
 when the command reports a conflict, rebase locally, or hand the conflict to a
 coding agent and name the conflicting files.
 
+## Merge only when checks are green
+
+Land lint and CI rules on the default branch on a best-effort basis.
+
+If a pull request stays red only because a rule is clearly wrong (a known
+bad rule, not a real failure), fix the rule in its own reviewed change,
+then re-run and revalidate the pull request. Real failures are fixed in
+the code.
+
+Merge only after `gh pr checks` (or `gh pr view`) shows every check green.
+Never use auto-merge (`gh pr merge --auto` or the GitHub auto-merge
+button). There is no GitHub Pro, so private repos cannot require checks
+and auto-merge would not wait.
+
 ## Safety
 
 - Preserve existing worktrees, branches, and uncommitted changes. Do not use

@@ -64,6 +64,10 @@ message: >-
    gate only new code first (golangci-lint `new-from-rev`, semgrep
    `--baseline-commit`), then burn down the backlog. A baseline or allowlist
    file may only shrink: see [Baselines Only Shrink](#baselines-only-shrink).
+   Land rules on the default branch on a best-effort basis; if a PR stays
+   red only because a rule is clearly wrong, fix the rule in its own
+   reviewed change, then re-run (see the git skill). Real failures are
+   fixed in the code.
 7. Run [rules/test.sh](rules/test.sh) here (or `semgrep --test` on the repo's
    rule directory) so every rule's failing example still fails.
 
