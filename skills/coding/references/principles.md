@@ -142,6 +142,16 @@ another deliberately stable text contract.
 
 Whether to add, keep, or remove a test is the `test-audit` skill.
 
+## Quiet tool output
+
+Prefer quiet flags and repo `*-quiet` / `quiet-run` targets. Filter with
+`rg`/`jq` before reading; open log files at specific lines. Never paste a
+full build, test, or `git show` log into the chat — print PASS/FAIL/UNSURE,
+the error slice, and the log path. The wrapper in this repository is
+`scripts/quiet-run`. After a command dumps large repetitive output, add or
+fix a quiet default in the same PR when the repo is yours, and note
+`quiet-output: fixed|skipped (reason)` in the end summary.
+
 ## Review before done
 
 Before declaring a code change complete, judge the diff with the review stance

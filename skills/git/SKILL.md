@@ -18,6 +18,10 @@ description: >
 Commits, worktrees, and releases happen together, so they share one skill.
 Load only the reference for the current step.
 
+Do not paste a full `git show` or `git diff` of a large file into the chat.
+Use a line range, `rg`, or a path-scoped diff, and follow the coding
+quiet-output rule.
+
 ## Routing
 
 - Committing, staging, splitting commits, commit messages, or the
