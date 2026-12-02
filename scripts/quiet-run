@@ -1,0 +1,117 @@
+#!/bin/sh
+# Wrap a command so agents see a short verdict, not the full transcript.
+# Source of truth for product-repo script copies (do not vendor the skill).
+# Idempotent: re-running with the same --log overwrites the log and prints a
+# fresh verdict. Default log is a unique file under TMPDIR (or mktemp).
+#
+# Usage: quiet-run --label <name> [--log <path>] [--keep-tail N] -- <command...>
+# Exit codes follow scripted-verification: 0 PASS, 1 FAIL, 2 UNSURE,
+# 3 wrapper error. Command exit 2 or 3, or a signal (>=128), is UNSURE.
+set -eu
+
+label=
+log=
+keep_tail=40
+fail_tail=20
+
+usage() {
+  printf 'usage: quiet-run --label <name> [--log <path>] [--keep-tail N] -- <command...>\n' >&2
+}
+
+die() {
+  reason=$1
+  code=${2:-3}
+  printf 'UNSURE %s exit=%s\n' "${label:-quiet-run}" "$code"
+  printf '%s\n' "$reason" >&2
+  exit "$code"
+}
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    --label)
+      [ $# -ge 2 ] || die "missing value for --label"
+      label=$2
+      shift 2
+      ;;
+    --log)
+      [ $# -ge 2 ] || die "missing value for --log"
+      log=$2
+      shift 2
+      ;;
+    --keep-tail)
+      [ $# -ge 2 ] || die "missing value for --keep-tail"
+      keep_tail=$2
+      shift 2
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      usage
+      die "unknown option: $1"
+      ;;
+    *)
+      usage
+      die "expected -- before command"
+      ;;
+  esac
+done
+
+case $keep_tail in
+  *[!0-9]*|"") die "invalid --keep-tail: $keep_tail" ;;
+esac
+
+if [ -z "$label" ]; then
+  usage
+  die "missing --label"
+fi
+
+if [ $# -eq 0 ]; then
+  usage
+  die "missing command after --"
+fi
+
+if [ -z "$log" ]; then
+  if [ -n "${TMPDIR:-}" ]; then
+    mkdir -p "$TMPDIR" || die "could not create TMPDIR: $TMPDIR"
+    log=$(mktemp "$TMPDIR/quiet-run.XXXXXX") || die "could not create log"
+  else
+    log=$(mktemp) || die "could not create log"
+  fi
+else
+  logdir=$(dirname -- "$log")
+  mkdir -p "$logdir" || die "could not create log dir: $logdir"
+  # Truncate any previous run so re-runs are idempotent.
+  : >"$log" || die "could not write log: $log"
+fi
+
+set +e
+"$@" >"$log" 2>&1
+ec=$?
+set -e
+
+case $log in
+  /*) log_abs=$log ;;
+  *) log_abs=$(CDPATH= cd -- "$(dirname -- "$log")" && pwd)/$(basename -- "$log") ;;
+esac
+
+if [ "$ec" -eq 0 ]; then
+  printf 'PASS %s\n' "$label"
+elif [ "$ec" -eq 2 ] || [ "$ec" -eq 3 ] || [ "$ec" -ge 128 ]; then
+  printf 'UNSURE %s exit=%s\n' "$label" "$ec"
+else
+  printf 'FAIL %s exit=%s\n' "$label" "$ec"
+fi
+
+if [ "$ec" -ne 0 ]; then
+  matches=$(grep -E 'error|Error|FAILED|panic|FAIL:' "$log" 2>/dev/null | tail -n "$keep_tail" || true)
+  if [ -n "$matches" ]; then
+    printf '%s\n' "$matches"
+  else
+    tail -n "$fail_tail" "$log"
+  fi
+fi
+
+printf 'log: %s\n' "$log_abs"
+exit "$ec"

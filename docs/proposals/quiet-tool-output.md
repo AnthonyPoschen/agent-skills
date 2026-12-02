@@ -1,8 +1,10 @@
 # Proposal: quiet tool output (agents prefer small context)
 
-**Status:** evaluation only — no build-out yet. Refreshed 1 Dec 2026
-against current `master` (through #42). Still a draft; do not merge until
-Anthony signs off on direction.
+**Status:** Stage 1 (agent-skills) implementing 2 Dec 2026 after Anthony
+signed off on the refreshed direction. genos-engine stays deferred.
+`flag-big-tool-output.py` is not in this change: transcript schemas are
+not small and stable enough to land a trustworthy parser yet. Stage 2
+(genos `*-quiet` targets) follows in a separate draft PR.
 **Owner:** Skills / agent-skills
 **Repos:** shared wrapper and skill rule in agent-skills first; then
 genos; genos-engine deferred while the fleet hold lasts

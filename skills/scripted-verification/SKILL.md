@@ -100,6 +100,8 @@ agent idling in a wait loop; wake one only when there is a result to act on.
 
 ## Related
 
+- `scripts/quiet-run` in this repository wraps a build or test command and
+  prints PASS, FAIL, or UNSURE with the log path.
 - `context-management` for targeted reads and handoffs.
 - `create-verification-skill` for driving an app and collecting evidence.
 - `lint-rules` and `encode-lessons` for turning a repeated judgement into a

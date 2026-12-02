@@ -35,7 +35,9 @@ When a task has several phases, preserve only what the next phase needs:
 - open questions, risks, and the next action.
 
 Summarise verbose tool output in those terms. Do not paste a long transcript
-into later work unless its exact wording is necessary.
+into later work unless its exact wording is necessary. Build, test, and
+`git show` logs follow the coding quiet-output rule: print the verdict and
+log path, and open only the error slice.
 
 ## Delegate Only When It Helps
 
