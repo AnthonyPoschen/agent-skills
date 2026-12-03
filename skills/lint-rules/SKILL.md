@@ -19,6 +19,8 @@ If a linter can check it, it is a lint rule, not prose. Prose (AGENTS.md,
 docs, skills, comments) holds only the why and what no linter can check.
 Rules break the build; prose gets skipped.
 
+Rule list and verdicts: [CATALOG.md](CATALOG.md).
+
 ## Rules Explain Themselves
 
 Every message states the problem, why it matters (one line, or a link to the
@@ -127,6 +129,8 @@ A lint baseline or allowlist (suppression file, ignored-path list, generated
 finding snapshot) may only shrink. Adding an entry hides a new violation
 behind a file that CI already trusts. Fix the code. Do not grow the file to
 make the build green.
+
+Raising a ceiling or baseline is a suppression; needs owner OK.
 
 CI compares entry counts with the merge base using
 [scripts/baseline-only-shrinks.sh](scripts/baseline-only-shrinks.sh). Growth
