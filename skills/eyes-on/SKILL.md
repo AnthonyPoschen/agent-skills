@@ -25,17 +25,21 @@ They do not show whether the piece fits the page.
 3. Perform the action on the running surface. Click, type, and submit the
    way that person would. Loading the URL is the action only when the change
    is the resting page. Say which one you did.
-4. Save pictures of that result. For a URL, run `scripts/see.mjs` in this
+4. For a URL, run `scripts/layout-verdict.mjs` first (see Layout verdict).
+   Fix every FAIL before you take pictures. It catches sideways scroll,
+   clipped text, and overlapping or off-screen controls without an image
+   round.
+5. Save pictures of that result. For a URL, run `scripts/see.mjs` in this
    skill. Open every PNG it prints with the image reader. A screenshot tool
    that returns an image counts only after you judge that image in the eyes
    note. For a terminal or native window, save a PNG from the computer-use
    tool and open that file the same way.
-5. When the control loads, toggles, or changes its label, keep a picture from
+6. When the control loads, toggles, or changes its label, keep a picture from
    before the action and a picture from after it. The note fails if the
    control or a neighbor moves, resizes, or pushes something else.
-6. Write the eyes note from the pictures, then fix anything that fails the
+7. Write the eyes note from the pictures, then fix anything that fails the
    bar below. Shoot and look again after a visual fix.
-7. In the handoff, name the action, the pictures, and any problem you left.
+8. In the handoff, name the action, the pictures, and any problem you left.
 
 Stop before the pictures when the change has no surface a person sees or
 operates. Say that, and use the project's ordinary checks.
@@ -65,6 +69,26 @@ only when the change is the page's vertical composition. A long image hides
 the detail you need to judge.
 
 Read `eyes.txt` in the output directory. It lists the PNGs. Look at each one.
+
+## Layout verdict
+
+```sh
+node ~/.agents/skills/eyes-on/scripts/layout-verdict.mjs \
+  --url 'http://127.0.0.1:PORT/path' \
+  --out "$(mktemp -d)"
+```
+
+Default viewports are `2560x1440`, `1440x900`, `390x844`, and `320x640`. Pass
+`--size` to use the project's own widths. It prints one line per viewport and
+one verdict line, and exits `0` PASS, `1` FAIL, `2` UNSURE (the page did not
+load), or `3` check error. Read `layout.json` only on FAIL or UNSURE. Use
+`--ignore CSS` for an element that clips or overlaps on purpose, and say why
+in the handoff.
+
+PASS does not replace the pictures. It covers only defects a script can
+measure. Alignment, fit, hierarchy, and colour still need your eyes. When a
+reviewer finds a layout defect by eye that this script missed, add a fixture
+to `tests/` for it.
 
 ## What you are judging
 
