@@ -41,7 +41,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | --- | --- |
 | `act-within-scope` | Make reversible progress within scope without waiting on ordinary execution decisions. |
 | `coding` | Coding, refactor, review, debugging, and design-task guardrails for clean, idiomatic, maintainable code. Includes comment audits (no-comments) and type-system discipline. |
-| `context-management` | Keep large investigations and multi-phase work focused with targeted reads, compact handoffs, and bounded delegation. |
+| `context-management` | Choose targeted reads, commands or subagents. Assign limits, check evidence and keep one owner for delivery. |
 | `create-verification-skill` | Create a project-local verification skill and feature map to launch, drive, and prove UI, CLI, or service behavior. |
 | `build-files` | Build files: secure multi-stage Dockerfiles (scratch-first, non-root, Docker as CI source of truth) and Makefile targets that validate required variables. |
 | `docx` | Create or edit Word files (`.docx`, `.dotx`). Vendored Anthropic skill, Apache-2.0. |
@@ -49,7 +49,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `frontend-design` | Product-fit frontend design and implementation workflow for polished, usable web interfaces. |
 | `git` | Manage commits, worktrees, release notes, versions and tags. The parent commits each independently verified unit locally unless user or project instructions specify otherwise. |
 | `encode-lessons` | Choose the strongest reliable safeguard and make the right path easy to find. Investigate repeated violations and reassess stale rules and guidance. |
-| `handoff` | Brief a fresh agent or cloud agent with a short pointer-first handoff, or resume only the named handoff. |
+| `handoff` | Transfer work to another session with a short brief or resume a named handoff. |
 | `experience-first` | Keep product, interface, and API decisions focused on the consumer's core workflow. |
 | `eyes-on` | Look at a rendered change the way a person would before calling it done; save and read screenshots of the running surface. |
 | `flux` | FluxCD GitOps: GitHub Actions to GHCR image automation (tags, policies, rollout diagnostics) and Kustomize base/overlay repo layouts. |
@@ -266,6 +266,7 @@ skills/
     references/
   context-management/
     SKILL.md
+    references/
   create-verification-skill/
     SKILL.md
     references/
