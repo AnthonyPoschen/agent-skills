@@ -52,7 +52,10 @@ The second time an agent judges the same kind of result, write a script.
 - Every verdict stays reviewable: the evidence must show why the script decided
   what it did.
 
-Skeleton: [`scripts/verdict-skeleton.sh`](scripts/verdict-skeleton.sh).
+Adapt [`scripts/verdict-skeleton.sh`](scripts/verdict-skeleton.sh) to the check.
+The example expects a successful command and exactly one `score <number>`
+line. A failed command or invalid measurement is a check error (exit 3).
+Reserve `UNSURE` for valid measurements in the borderline band.
 
 ## Set Thresholds From Measured Noise
 
