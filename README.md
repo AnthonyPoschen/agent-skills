@@ -47,7 +47,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `docx` | Create or edit Word files (`.docx`, `.dotx`). Vendored Anthropic skill, Apache-2.0. |
 | `domain-modeling` | Sharpen domain terminology and ADRs; optionally refresh short living alignment docs when the repo declares them. |
 | `frontend-design` | Product-fit frontend design and implementation workflow for polished, usable web interfaces. |
-| `git` | Commits, worktrees, and releases: commit boundaries and messages, a mirrored worktree layout, and release notes, versions, and tags (CalVer when no convention exists). |
+| `git` | Manage commits, worktrees, release notes, versions and tags. The parent commits each independently verified unit locally unless user or project instructions specify otherwise. |
 | `encode-lessons` | Choose the strongest reliable safeguard and make the right path easy to find. Investigate repeated violations and reassess stale rules and guidance. |
 | `handoff` | Brief a fresh agent or cloud agent with a short pointer-first handoff, or resume only the named handoff. |
 | `experience-first` | Keep product, interface, and API decisions focused on the consumer's core workflow. |

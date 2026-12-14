@@ -2,8 +2,9 @@
 name: git
 description: >
   Git commits, worktrees, and releases. Use when the user asks to commit,
-  split work into commits, write a commit message, or stage files, and after
-  each completed phase of sequenced work (git-commit-workflow). Use when the
+  split work into commits, write a commit message, stage files or open a PR.
+  Also use at each independently verified change, even without an explicit
+  commit request (git-commit-workflow). Use when the
   user asks to work in a worktree, isolate a change on a branch, clone or fork
   a repo, or clean up merged worktrees, or says "make sure its in a worktree"
   or "in a new worktree / branch" (git-worktree). Use when an open pull
@@ -24,8 +25,9 @@ quiet-output rule.
 
 ## Routing
 
-- Committing, staging, splitting commits, commit messages, or the
-  Assisted-by trailer: read [commit](./references/commit.md).
+- For a verified change, staging, commits, commit messages or a PR, check
+  [delivery authority and commit boundaries](./references/commit.md)
+  before changing the index.
 - Cloning or forking a repo, creating, syncing, or retiring a worktree, or
   isolating a change on a branch, or bringing an open pull request up to
   date with its base, or merging a pull request: read

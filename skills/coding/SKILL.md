@@ -14,6 +14,8 @@ description: >
   assertions.
   After a verified fix, correction, actionable review finding or repeated
   violation, load encode-lessons to decide how to prevent recurrence.
+  For implementation, load git at each independently verified unit of
+  work, even when the user never mentions Git.
 ---
 
 # Coding
@@ -66,10 +68,15 @@ If a loaded reference describes ordered phases, run every remaining phase until
 its completion check. Load the next reference when that phase starts. Do not
 stop after the first phase, including subtraction.
 
-Do not commit between phases unless the user asked to land the work as
-separate commits. When they did, commit each coherent unit with
-the `git` skill ([commit reference](../git/references/commit.md)), then continue. Otherwise finish the remaining phases in
-the working tree.
+## Deliver a verified unit
+
+For a review alone, report findings. For an implementation, finish the
+phases needed to prove one coherent change. A phase or a subagent's
+result can still be partial. Return delegated work within its assignment.
+
+Give [git](../git/SKILL.md) the verified diff, evidence and requested
+delivery state. Apply its [commit policy](../git/references/commit.md)
+before starting the next independent unit.
 
 ## Preserve The User's Mental Model
 

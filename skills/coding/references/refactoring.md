@@ -32,9 +32,8 @@ edit phase, not the end of the refactor.
 If the selected area is large, finish one coherent boundary through rewrite,
 then take the next boundary. Do not leave the request on a subtract-only tree.
 
-Commit between phases only when the user asked to land the refactor as
-separate commits. Those commits use the `git` skill's commit reference. Otherwise leave the
-working tree uncommitted until the user asks.
+After the completion check, [deliver the verified unit](../SKILL.md#deliver-a-verified-unit).
+Subtraction alone does not complete a refactor.
 
 ## Subtract Before You Rebuild
 

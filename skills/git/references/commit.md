@@ -8,13 +8,21 @@ explicit AI assistance trailer. Always separate independent logical units of
 work into separate commits. Prefer preserving user changes over making a tidy
 history at the cost of mixing unrelated work.
 
-## When To Commit
+## When to commit
 
-- When the user asks to commit, stage, split commits, or push as part of
-  finishing work.
-- When a loaded skill or reference completes a phase of sequenced work and
-  the tree changed. Treat that as authorization. Commit the phase, then
-  continue the next phase without waiting for a separate commit prompt.
+1. Respect the user's requested result and project rules. A review, a
+   proposed patch or a commit message alone leaves the checkout unchanged.
+   For staging alone, stop after staging. Leave an uncommitted worktree
+   available with its changes unstaged.
+2. The parent owns integration and delivery. A subagent needs explicit
+   authority for each Git action beyond inspection. A verified patch or
+   a completed phase alone gives no such authority.
+3. When the user and project give no delivery instructions, the parent
+   commits each independently verified unit of implementation work.
+   Check that the unit works on its own and can be reverted independently.
+   Keep dependent phases together. Leave incomplete work uncommitted.
+4. Publish only on request. A PR request covers the necessary branch push
+   and PR creation. It does not authorize a merge.
 
 ## Safety Rules
 
@@ -23,10 +31,9 @@ history at the cost of mixing unrelated work.
 - Inspect the worktree before staging: `git status --short`, then targeted
   diffs for changed files.
 - Stage only files that belong to the commit being made.
-- Treat already-staged changes as provisional, not authoritative. Inspect the
-  staged diff and unstage/re-stage by logical unit when staged content contains
-  multiple independent concerns.
-- If unrelated changes exist, leave them unstaged and mention them.
+- Preserve unrelated changes and the user's staging selections. For
+  wholly owned files, a path-limited commit can exclude unrelated staged
+  files. Check the index and worktree again after the commit.
 - If a file contains changes from multiple concerns, use an interactive or
   patch-based staging flow when available. If not practical, ask before mixing
   concerns.
@@ -54,14 +61,6 @@ reviewed, reverted, and tested on its own. Common split points:
 
 Keep changes together when separating them would leave the repository broken,
 unreviewable, or without the tests that explain the behavior.
-
-When multiple logical units are already staged together:
-
-- Do not assume the user's staging is the desired commit boundary.
-- Inspect `git diff --cached` and identify logical groups before committing.
-- Rebuild the index so each commit contains only one group.
-- Ask before mixing groups only when patch-level separation is impractical or
-  when the correct boundary is genuinely ambiguous.
 
 ## Commit Subject
 
@@ -126,8 +125,8 @@ footers.
 ## Workflow
 
 1. Inspect current status and diffs.
-2. Inspect both unstaged and staged diffs; treat staged content as input to
-   regroup, not as final commit scope.
+2. Inspect both unstaged and staged diffs. Identify which changes belong
+   to the requested work.
 3. Group changes into logical commits using the splitting rules above.
 4. For each commit, stage only that group.
 5. Write a descriptive commit message with an `Assisted-by` trailer.
@@ -136,4 +135,8 @@ footers.
 7. Commit with a multi-line message so the trailer is preserved exactly.
 8. Repeat staging, validation, and commit for each remaining logical group.
 9. Show the resulting commit hashes and any remaining uncommitted changes.
-10. If the user asked to push, `git push` the current branch with an explicit refspec. If they asked for a PR, write the body to `body="$(pr_body_file)"` then `gh pr create --body-file "$body"` (source `scripts/agent-tmp.sh`, or use `mktemp`; never a fixed `/tmp/<name>` such as prbody.md, other agents share this box) and print the URL. Do not push until they said push.
+10. For a requested push or PR, have one publisher verify the target and
+    push only the intended branch with an explicit refspec. For a PR,
+    source `scripts/agent-tmp.sh` and use `body="$(pr_body_file)"`, or use
+    `mktemp`. Write the PR body there. Run `gh pr create --body-file "$body"`
+    and report the URL.

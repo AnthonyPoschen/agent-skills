@@ -73,6 +73,9 @@ regressions and leave the product code unchanged.
    descriptions with the verified behavior. Make repaired harness scripts
    executable and document their commands. Report product defects separately.
 
-6. **Ship or stop.** For **changed**, re-read every changed file first. The change is the verification skill only. Open a pull request only when the user asked. For **clean**, **findings** or **blocked**, leave the branch alone. Report the coverage.
+6. **Ship or stop.** For **changed**, inspect the final diff. Apply the
+   [Git policy](../git/references/commit.md) to the verified skill changes
+   only. For **clean**, **findings** or **blocked**, leave the branch alone.
+   Report the coverage.
 
 Keep run notes in a scratch file. Leave them uncommitted.

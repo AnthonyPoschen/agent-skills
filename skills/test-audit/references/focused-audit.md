@@ -30,9 +30,6 @@ Change one boundary at a time. After verifying retained coverage, remove
 only the exports, globals, wrappers and dead paths the change made unused.
 Confirm no production caller relies on them.
 
-Commit, push, or open a PR only when the user asked. Use
-the `git` skill's commit reference when they did.
-
 ## Validation
 
 Use the project's own check for the owner and its siblings. When a source-text
@@ -46,11 +43,13 @@ Do not edit files a test run is already writing.
 
 For an audit or pruning task, report the applicable items below. During
 ordinary coding, return the decision, remaining proof and gaps to the caller.
+For a standalone repair, apply the [Git policy](../../git/references/commit.md)
+after validation.
 
 - The low-value categories removed, and why they were low value.
 - Production seams simplified.
 - Candidates kept, and why they still earn their cost.
 - The checks actually run, and any check that could not run.
 - Production lines changed versus test and test-support lines.
-- Commit or PR state, when the user asked to land the work.
+- Delivery state for any changes.
 - Named follow-ups.
