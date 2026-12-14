@@ -2,6 +2,5 @@
 
 @AGENTS.md
 
-## Skills (Claude Code)
-
-Before any task, check the available skills (the Skill tool and the apstack plugin skills). If one plausibly fits, invoke it before acting, even when you are only 1% sure, and name the skill you used.
+If the apstack session reminder is absent, read the
+[skill and delegation instructions](hooks/session-start-context.md).

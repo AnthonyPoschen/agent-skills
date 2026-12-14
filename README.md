@@ -364,7 +364,8 @@ Optional skill resources:
 
 1. Create `skills/<new-skill-name>/SKILL.md`.
 2. Use lowercase kebab-case for the folder and `name` field.
-3. Keep triggering context in the frontmatter `description`.
+3. Keep triggering context in the frontmatter `description`. At a workflow
+   checkpoint, name the next skill and the evidence it needs.
 4. Keep shared decisions in `SKILL.md`. Link to each `references/*.md`
    guide at the decision it supports. Prefer an existing command for
    deterministic checks. Bundle a script for repeated or fragile steps
