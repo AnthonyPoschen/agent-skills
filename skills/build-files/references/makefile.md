@@ -24,16 +24,17 @@ __check_defined = \
 		required by target `$@`)))
 ```
 
-Use the helper at the start of each target that requires input:
+Use the helper at the start of each target that requires input. In these
+examples, `GIT_SECRET_REF` names an existing Kubernetes Secret in
+`flux-system` that holds the Git credentials. Supply only the Secret name.
 
 ```make
 .PHONY: init_cluster
 init_cluster:
-	@:$(call check_defined, GIT_USERNAME, username used for Git operations)
-	@:$(call check_defined, GIT_TOKEN, access token with required repository permissions)
+	@:$(call check_defined, GIT_SECRET_REF, name of the Git credentials Secret in flux-system)
 	@:$(call check_defined, GIT_BRANCH, Git branch to reconcile)
 	@:$(call check_defined, KUSTOMIZATION_PATH, path from repo root to the kustomization)
-	flux create source git k8s --url=https://github.com/AnthonyPoschen/k8s.git --username="$(GIT_USERNAME)" --password="$(GIT_TOKEN)" --branch="$(GIT_BRANCH)" -n flux-system
+	flux create source git k8s --url=https://github.com/AnthonyPoschen/k8s.git --secret-ref="$(GIT_SECRET_REF)" --branch="$(GIT_BRANCH)" -n flux-system
 	flux create kustomization k8s --source=k8s -n flux-system --path="$(KUSTOMIZATION_PATH)" --interval=1m
 ```
 
@@ -55,8 +56,9 @@ init_cluster:
 - Quote variable expansions in shell commands when values may contain special
   characters or spaces: `"$(VAR)"`.
 - Keep `.PHONY` declarations for command targets.
-- Do not print secrets. It is fine to validate that `GIT_TOKEN` or another
-  secret variable is present, but do not echo the value.
+- Keep credentials out of recipes, command arguments and repository URLs.
+  Use the tool's secret reference or credential store. A leading `@` alone
+  still lets `make -n` print expanded values.
 
 ## Shared Guards
 
@@ -65,15 +67,14 @@ macro with the same descriptive checks:
 
 ```make
 check_flux_git_inputs = \
-	$(call check_defined, GIT_USERNAME, username used for Git operations) \
-	$(call check_defined, GIT_TOKEN, access token with required repository permissions) \
+	$(call check_defined, GIT_REPO_URL, repository URL without credentials) \
+	$(call check_defined, GIT_SECRET_REF, name of the Git credentials Secret in flux-system) \
 	$(call check_defined, GIT_BRANCH, Git branch to reconcile)
 
 .PHONY: init_cluster
 init_cluster:
 	@:$(call check_flux_git_inputs)
-	@:$(call check_defined, KUSTOMIZATION_PATH, path from repo root to the kustomization)
-	flux create source git k8s --url="$(GIT_REPO_URL)" --username="$(GIT_USERNAME)" --password="$(GIT_TOKEN)" --branch="$(GIT_BRANCH)" -n flux-system
+	flux create source git k8s --url="$(GIT_REPO_URL)" --secret-ref="$(GIT_SECRET_REF)" --branch="$(GIT_BRANCH)" -n flux-system
 ```
 
 Keep shared guard macros narrow. Do not force unrelated targets to provide
@@ -83,7 +84,7 @@ variables they do not use.
 
 - Every required input variable has a `check_defined` call before use.
 - Each error description tells the user what value to provide and why.
-- Secret variables are validated but never echoed.
+- Validate secret references. Keep credential values out of normal and dry-run output.
 - Target names are declared `.PHONY`.
 - Variable names avoid collisions with important shell environment variables
   such as `PATH`, `HOME`, `SHELL`, and `USER`.
