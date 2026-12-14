@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Marketplace for the apstack plugin (Anthony Poschen's agent skills).",
-    "version": "2026.10.15"
+    "version": "2026.12.15"
   },
   "plugins": [
     {
       "name": "apstack",
       "description": "Anthony Poschen's reusable agent skills.",
-      "version": "2026.10.15",
+      "version": "2026.12.15",
       "source": ".",
       "skills": "./skills/",
       "author": {

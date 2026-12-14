@@ -2,6 +2,10 @@
 
 ## Recent Releases
 
+- [`v2026.12.15`](docs/releases/v2026.12.15.md) - Added investigation,
+  performance and skill authoring workflows, a read-only worktree audit
+  and support for Claude Code and GitHub Copilot. See the upgrade table
+  for skills that moved or changed names.
 - `v2026.10.15` - Added scripted-verification, in-your-own-words, lint-rules,
   and three pstack-adapted skills; Cursor plugin packaging and two-way sync;
   rewrote frontend-design; removed implement-tickets. See
