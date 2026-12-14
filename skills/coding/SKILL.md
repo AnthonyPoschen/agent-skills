@@ -84,6 +84,10 @@ before starting the next independent unit.
 
 ## Preserve The User's Mental Model
 
+When the user names an outcome but leaves the approach open, give
+`experience-first` the caller's workflow and constraints. Use the resulting
+success check to compare designs within scope.
+
 When code supports a user-facing workflow, model the implementation around the
 user's intent rather than mirroring every field, option, or state in the backing
 data model. Prefer one cohesive operation that expresses the user's decision

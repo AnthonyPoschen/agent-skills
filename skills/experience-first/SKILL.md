@@ -2,9 +2,9 @@
 name: experience-first
 description: >
   Use when product, UX, feature scope, defaults, interfaces, workflows, or
-  consumer tradeoffs are involved. Prioritize the real user's experience over
-  implementation convenience, and keep every addition focused on the core
-  workflow.
+  consumer tradeoffs are involved. Also use to sharpen a task prompt or
+  choose evidence for an underspecified outcome. Keep the user's
+  workflow and scope intact.
 ---
 
 # Experience First
@@ -27,6 +27,12 @@ tells them what happened.
   experience.
 - Prefer real use or a realistic usage example over assumptions about what is
   convenient.
+
+If the outcome is clear but the method is open, use the consumer's actual
+inputs and an independent check of success. For an uncertain technical
+choice, try the smallest permitted experiment that distinguishes the
+options. Leave preference decisions to the user. Keep the requested scope.
+If the user only wants a better prompt, return the rewrite and stop.
 
 ## Make Additions Earn Their Place
 
@@ -78,3 +84,6 @@ Before finishing, answer:
 
 Adapted from Pstack's
 [Experience First principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md).
+
+The approach to underspecified requests draws on Poteto’s
+[sharpen](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/sharpen/SKILL.md).
