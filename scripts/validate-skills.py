@@ -20,6 +20,7 @@ SKILLS_DIR = ROOT / "skills"
 LINK_DEST = Path(os.environ.get("AGENT_SKILLS_DIR", "~/.agents/skills")).expanduser()
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^):#]+\.md)(?:#[^)]+)?\)")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -52,15 +53,26 @@ def parse_frontmatter(path: Path, errors: list[str]) -> dict | None:
     return fields
 
 
-def validate_markdown_links(skill_dir: Path, skill_md: Path, errors: list[str]) -> None:
-    text = skill_md.read_text(encoding="utf-8")
-    for match in MD_LINK_RE.finditer(text):
-        link = match.group(1)
-        if "://" in link or link.startswith("/"):
+def validate_markdown_links(source: Path, errors: list[str]) -> set[Path]:
+    targets = set()
+    fence = ""
+    for line in source.read_text(encoding="utf-8").splitlines():
+        if fence:
+            closing = line.strip()
+            if closing.startswith(fence) and not closing.strip(fence[0]):
+                fence = ""
             continue
-        target = (skill_dir / link).resolve()
-        if not target.exists():
-            fail(errors, f"{skill_md}: missing linked markdown file: {link}")
+        if match := FENCE_RE.match(line):
+            fence = match.group(1)
+            continue
+        for link in MD_LINK_RE.findall(line):
+            if link.startswith("/"):
+                continue
+            target = (source.parent / link).resolve()
+            targets.add(target)
+            if not target.is_file():
+                fail(errors, f"{source}: missing linked markdown file: {link}")
+    return targets
 
 
 def validate_skill(skill_dir: Path, names: set[str], errors: list[str]) -> None:
@@ -94,7 +106,12 @@ def validate_skill(skill_dir: Path, names: set[str], errors: list[str]) -> None:
     if not isinstance(description, str) or not description.strip():
         fail(errors, f"{skill_md}: description must be a nonempty string")
 
-    validate_markdown_links(skill_dir, skill_md, errors)
+    linked = validate_markdown_links(skill_md, errors)
+    references = skill_dir / "references"
+    for guide in sorted(references.rglob("*.md")):
+        if guide.parent == references and guide.resolve() not in linked:
+            fail(errors, f"{skill_md}: link directly to references/{guide.name}")
+        validate_markdown_links(guide, errors)
 
 
 def validate_skill_links(skill_dirs: list[Path], errors: list[str]) -> None:

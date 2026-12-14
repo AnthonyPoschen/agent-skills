@@ -56,7 +56,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `grill-with-docs` | Relentless design interview that drives domain-modeling so GLOSSARY.md/ADRs (and declared living shorts) stay current. |
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
-| `in-your-own-words` | Restate the user goal, problem, constraints, and done check in plain words before non-trivial work. |
+| `in-your-own-words` | Restate the user goal, problem, constraints and done check on request or when intent is unclear. |
 | `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
@@ -283,6 +283,7 @@ skills/
     ADR-FORMAT.md
   frontend-design/
     SKILL.md
+    references/
   git/
     SKILL.md
     references/
@@ -295,6 +296,7 @@ skills/
     SKILL.md
   eyes-on/
     SKILL.md
+    references/
     scripts/
   flux/
     SKILL.md
@@ -314,6 +316,7 @@ skills/
   lint-rules/
     SKILL.md
     CATALOG.md
+    references/
     rules/
     scripts/
   maintain-verification-skill/
@@ -330,6 +333,7 @@ skills/
     references/
   scripted-verification/
     SKILL.md
+    references/
     scripts/
   skill-evaluation/
     SKILL.md
@@ -360,7 +364,10 @@ Optional skill resources:
 1. Create `skills/<new-skill-name>/SKILL.md`.
 2. Use lowercase kebab-case for the folder and `name` field.
 3. Keep triggering context in the frontmatter `description`.
-4. Keep `SKILL.md` concise; move long details into `references/`.
+4. Keep shared decisions in `SKILL.md`. Link to each `references/*.md`
+   guide at the decision it supports. Prefer an existing command for
+   deterministic checks. Bundle a script for repeated or fragile steps
+   that need one. See the [skill rules](AGENTS.md#skill-rules).
 5. Link local agent skills:
 
 ```bash

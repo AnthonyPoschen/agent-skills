@@ -1,12 +1,11 @@
 ---
 name: lint-rules
 description: >
-  Create, configure, review or improve lint rules and static checks. Use
-  directly for requests to set up linting, enforce a pattern with a linter
-  or contribute a rule. For defect prevention, use when encode-lessons has
-  selected static enforcement. For repeated violations, use encode-lessons
-  to investigate why they recur. Includes Go, Rust, Kubernetes and CSS
-  examples, fixtures and CI integration.
+  Create, configure, review or improve lint rules and static checks. Use for
+  direct lint requests or static enforcement selected by encode-lessons.
+  Use the relevant reference for Go, Rust, Kubernetes or CSS setup, baseline
+  checks, file-size limits or sharing rules. For repeated violations, use
+  encode-lessons to investigate why they recur.
 ---
 
 # Lint Rules
@@ -21,7 +20,7 @@ first option that reliably distinguishes them.
 
 1. A compiler, type checker or built-in language check.
 2. A setting or rule in the project's linter. Tighten an existing rule first.
-3. A maintained shared rule or plugin, including the rules below.
+3. A maintained shared rule or plugin, including the [catalog](CATALOG.md).
 4. A custom repo-local lint rule.
 5. A dedicated schema validator or script.
 
@@ -43,7 +42,7 @@ message: >-
 ```
 
 ```toml
-{ path = "std::thread::sleep", reason = "fixed sleeps waste time when fast and flake when slow; wait on an event or a bounded deadline" },
+{ path = "std::thread::sleep", reason = "fixed sleeps waste time when fast and flake when slow. Wait on an event or a bounded deadline" },
 ```
 
 ## Give Fast Feedback
@@ -64,60 +63,16 @@ semgrep --test lint/semgrep &&
   semgrep --error --config lint/semgrep --exclude vendor --exclude lint/semgrep
 ```
 
-## Apply Selected Rules To A Repo
+## Project setup
 
-1. Check for `go.mod` (Go), `Cargo.toml` (Rust), Kubernetes YAML
-   (`kind:` + `apiVersion:`, kustomize or Helm output) and CSS (`*.css` or a
-   Stylelint config).
-2. For Go, merge the relevant [golangci-lint settings](rules/go/golangci.yml).
-   Copy selected [Semgrep rules and fixtures](rules/go/semgrep/) together
-   into `lint/semgrep/testdata/` so Go tooling skips the intentional violations.
-   Run the [two checks](#give-fast-feedback) from the project root.
-3. For Rust, merge selected [Cargo lints](rules/rust/Cargo-lints.toml) into
-   `[workspace.lints]` and opt in library crates only, as its header says.
-   Merge the relevant [Clippy settings](rules/rust/clippy.toml) into
-   `clippy.toml`. Run `cargo clippy --all-targets -- -D warnings`. Watch for
-   existing `as` casts when introducing cast lints.
-4. For Kubernetes, run [kubeconform](rules/k8s/README.md)
-   and copy selected [rules and fixtures](rules/k8s/semgrep/) together.
-   Run them on rendered output (`kustomize build`), so placeholder image names
-   are already replaced.
-5. For CSS, copy [rules/css/](rules/css/) (or merge
-   [rules/css/create-config.cjs](rules/css/create-config.cjs)). Set `themeFile`,
-   `prefix`, and `deprecated` for your palette. Install `stylelint@16.23.1`
-   and `postcss-html`, and run Stylelint as in
-   [rules/css/README.md](rules/css/README.md).
-6. If existing violations block adoption, check new code first with
-   golangci-lint `new-from-rev` or Semgrep `--baseline-commit`. Reduce the
-   backlog under [Baselines Only Shrink](#baselines-only-shrink).
-   Fix genuine violations in the code. Correct a faulty rule with the valid
-   case it rejected, then rerun the check.
-7. Run [rules/test.sh](rules/test.sh) for changes to this collection or the
-   project's own rule tests for local changes.
-
-### File size
-
-Tracked files over a byte ceiling fail the build. Check them with
-[scripts/max-file-size.sh](scripts/max-file-size.sh). Files this large are
-re-read in pieces by agents dozens of times per run; split by responsibility.
-A baseline entry is `<path> <bytes>`, with `<path>` relative to the repository
-root. It may list a file over the ceiling only up to that recorded size, and
-that recorded size may only shrink
-([Baselines Only Shrink](#baselines-only-shrink)). A path that is absent from
-the baseline at the merge base is a new path key. Replacing one path with
-another, or renaming a path, is a new key even when the entry count stays the
-same, and it needs `baseline-growth-approved` plus a `# owner: <who> — <why>`
-line directly before that entry. The generic count check does not approve a
-new path key on its own.
-
-The byte count is the working-tree file for each tracked path. It is not the
-staged index blob and not the blob at HEAD. `--baseline` is a work-tree path;
-the merge-base object is that file from the repository root, including when
-the script runs from a subdirectory.
-
-```bash
-skills/lint-rules/scripts/max-file-size.sh --max-bytes 150000 --baseline path/to/max-file-size.txt .
-```
+- [Language setup](references/language-setup.md) covers Go, Rust, Kubernetes
+  and CSS, including where to put fixtures and how to check rendered manifests.
+- [Baselines](references/baselines.md) and allowlists may only shrink.
+  Fix violations in code. Never add suppressions just to pass CI.
+- [File size](references/file-size.md) covers byte ceilings, per-path limits
+  and why a rename can grow the baseline even if the count stays the same.
+- [Sharing a rule](references/contribution.md) distinguishes local rules
+  from general ones and covers sanitising examples. Open a PR only on request.
 
 ## Write A New Rule
 
@@ -139,46 +94,3 @@ skills/lint-rules/scripts/max-file-size.sh --max-bytes 150000 --baseline path/to
 5. Verify [both the fixtures and the project command](#give-fast-feedback).
    Report what the rule catches, what it allows and where it runs. Flag
    any missing coverage.
-
-## Baselines Only Shrink
-
-A lint baseline or allowlist (suppression file, ignored-path list, generated
-finding snapshot) may only shrink. Adding an entry hides a new violation
-behind a file that CI already trusts. Fix the code. Do not grow the file to
-make the build green.
-
-CI compares entry counts with the merge base using
-[scripts/baseline-only-shrinks.sh](scripts/baseline-only-shrinks.sh). Growth
-passes only when both are true: the pull request has the exact label
-`baseline-growth-approved`, and the line directly before each added entry is
-`# owner: <who> — <why>`. The dash is an em dash. `<who>` and `<why>` are
-non-empty. A label whose name merely contains `owner` does not approve
-growth. One owner comment covers only the next entry. A blank line or a
-hyphen does not count. The failure text says why: growing the baseline hides
-new violations, so fix the code instead.
-
-```bash
-PR_LABELS=baseline-growth-approved \
-  skills/lint-rules/scripts/baseline-only-shrinks.sh \
-  --base "$(git merge-base HEAD origin/master)" \
-  path/to/lint-baseline.txt
-```
-
-Pass `--labels` (or `PR_LABELS`) as a comma-separated list from the pull
-request. Shrinking, reordering, or leaving the count unchanged always passes.
-
-## Global Versus Repo-Local
-
-- **Global** (lives here): true in any codebase, names no product, employer,
-  internal package or domain type. Example: no bare `TODO`.
-- **Repo-local** (lives in the repo's `lint/` and `docs/lint-rules.md`):
-  mentions the repo's own types, packages, APIs or business rules. Example:
-  "use `billing.Cents`, not `int64`, for money".
-
-## Contribute A Rule Back
-
-When asked to contribute a general rule, prepare the rule file, its fixtures
-and a [CATALOG.md](CATALOG.md) row. Open a PR only when requested.
-Strip work or employer-specific code, names, paths and identifiers. Rewrite the
-example from scratch rather than copying work code. Set origin to a generic
-description, never the employer or internal repo name.

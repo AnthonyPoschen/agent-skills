@@ -1,29 +1,16 @@
 ---
 name: in-your-own-words
 description: >
-  Use before starting ambiguous or multi-step work, when the user says "in your
-  own words" or "restate my goal", or when intent is unclear. Restate the goal,
-  the problem being solved, the constraints, and what done looks like in plain
-  words; flag assumptions and open questions; wait for a correction if anything
-  looks off.
+  Restate the goal, problem, constraints and done check in plain words.
+  Use when asked for a playback or when ambiguity about intent, scope or
+  success could materially change the work. Skip clear assignments even
+  when they involve several steps.
 ---
 
 # In Your Own Words
 
-Before non-trivial work, play back the request in your own plain words so a
-misread goal is caught before the run starts. A short play-back costs one reply;
-a wrong goal can waste the whole session.
-
-## When To Play Back
-
-Do this when:
-
-- The task is ambiguous, multi-step, or spans more than one decision.
-- The user asks for `/in-your-own-words`, says "in your own words", or "restate
-  my goal".
-- You are about to spend meaningful effort and the done check is not obvious.
-
-Skip it for a clear, one-step request with an obvious done check.
+The parent handles the conversation with the user. A delegate reports
+material uncertainty about its assignment to the parent.
 
 ## Play Back
 
