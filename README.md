@@ -371,10 +371,13 @@ The same command links each entry in `~/.agents/skills` into `~/.claude/skills`.
 A symlink there is updated. A real directory with the same name stays in place.
 Set `CLAUDE_SKILLS_DIR` empty to skip the Claude links.
 
-6. Run validation:
+6. Install the Python validation dependency in your development environment
+   and run validation. The sync script uses the same YAML parser.
 
 ```bash
+python3 -m pip install -r requirements-dev.txt
 npm run validate
+npm run test-skills
 ```
 
 ## Local Development

@@ -89,6 +89,8 @@ setup; repo_commit 'skill skills/gamma g'; run; run; s1=$(snap); run; run
 # 11 invalid repo skill is not written to box
 setup; run; repo_commit 'printf "no frontmatter\n" > skills/alpha/SKILL.md'; run
 grep -q '^name: alpha' box/alpha/SKILL.md && grep -q 'SKIP alpha' out && ok "invalid skill rejected before write" || bad "validate" "$(cat out)"
+setup; run; repo_commit 'skill skills/alpha "bad: description"'; run
+grep -q '^description: test$' box/alpha/SKILL.md && grep -q 'SKIP alpha' out && ok "malformed YAML rejected before write" || bad "malformed YAML" "$(cat out)"
 # 12 lock stops concurrent run
 setup; mkdir -p state; exec 8>state/state.lock; flock 8; run; rc=$?; exec 8>&-
 [[ $rc -ne 0 ]] && grep -q 'another sync' out && ok "lock blocks concurrent run" || bad "lock" "$(cat out)"

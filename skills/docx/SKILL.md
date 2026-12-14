@@ -1,6 +1,9 @@
 ---
 name: docx
-description: Create, read, or edit Word files (.docx and .dotx): formatting, tables of contents, headings, images, tracked changes, comments, and find-and-replace. Use when the user asks for a Word document or a .docx/.dotx file.
+description: >-
+  Create, read, or edit Word files (.docx and .dotx): formatting, tables of
+  contents, headings, images, tracked changes, comments, and find-and-replace.
+  Use when the user asks for a Word document or a .docx/.dotx file.
 license: Complete terms in LICENSE.txt
 ---
 

@@ -24,5 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r requirements-dev.txt
       - name: Link skills, validate, and run lint-rule shell suites
-        run: npm run link-skills && npm run validate && bash skills/lint-rules/scripts/test.sh && bash tests/sync-skills-test.sh && bash tests/claude-plugin-manifest-test.sh
+        run: npm run link-skills && npm run validate && bash skills/lint-rules/scripts/test.sh && bash tests/claude-plugin-manifest-test.sh
+      - run: npm run test-skills

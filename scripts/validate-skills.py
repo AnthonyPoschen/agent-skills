@@ -3,10 +3,16 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sys
 from pathlib import Path
+
+try:
+    import yaml
+except ModuleNotFoundError:
+    sys.exit("Skill validation requires PyYAML. Run python3 -m pip install -r requirements-dev.txt")
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,35 +26,28 @@ def fail(errors: list[str], message: str) -> None:
     errors.append(message)
 
 
-def parse_frontmatter(path: Path, errors: list[str]) -> dict[str, str]:
+def parse_frontmatter(path: Path, errors: list[str]) -> dict | None:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
     if not lines or lines[0].strip() != "---":
         fail(errors, f"{path}: missing opening frontmatter delimiter")
-        return {}
+        return None
 
     try:
         end = lines[1:].index("---") + 1
     except ValueError:
         fail(errors, f"{path}: missing closing frontmatter delimiter")
-        return {}
+        return None
 
-    fields: dict[str, str] = {}
-    current_key = ""
-    for line in lines[1:end]:
-        if not line.strip():
-            continue
-        if line.startswith((" ", "\t")):
-            if current_key:
-                fields[current_key] = f"{fields[current_key]} {line.strip()}"
-            continue
-        if ":" not in line:
-            fail(errors, f"{path}: invalid frontmatter line: {line}")
-            continue
-        key, value = line.split(":", 1)
-        current_key = key.strip()
-        fields[current_key] = value.strip().strip("\"'")
+    try:
+        fields = yaml.safe_load("\n".join(lines[1:end]))
+    except yaml.YAMLError as exc:
+        fail(errors, f"{path}: invalid YAML frontmatter: {exc}")
+        return None
+    if not isinstance(fields, dict):
+        fail(errors, f"{path}: frontmatter must be a YAML mapping")
+        return None
 
     return fields
 
@@ -76,11 +75,13 @@ def validate_skill(skill_dir: Path, names: set[str], errors: list[str]) -> None:
         return
 
     fields = parse_frontmatter(skill_md, errors)
-    name = fields.get("name", "")
-    description = fields.get("description", "")
+    if fields is None:
+        return
+    name = fields.get("name")
+    description = fields.get("description")
 
-    if not name:
-        fail(errors, f"{skill_md}: missing frontmatter field: name")
+    if not isinstance(name, str) or not name.strip():
+        fail(errors, f"{skill_md}: name must be a nonempty string")
     elif not NAME_RE.fullmatch(name):
         fail(errors, f"{skill_md}: name must be lowercase kebab-case")
     elif name != folder_name:
@@ -90,8 +91,8 @@ def validate_skill(skill_dir: Path, names: set[str], errors: list[str]) -> None:
     else:
         names.add(name)
 
-    if not description:
-        fail(errors, f"{skill_md}: missing frontmatter field: description")
+    if not isinstance(description, str) or not description.strip():
+        fail(errors, f"{skill_md}: description must be a nonempty string")
 
     validate_markdown_links(skill_dir, skill_md, errors)
 
@@ -120,9 +121,14 @@ def validate_skill_links(skill_dirs: list[Path], errors: list[str]) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skill-dir", type=Path, help="Validate one skill without checking local installs")
+    args = parser.parse_args()
     errors: list[str] = []
 
-    if not SKILLS_DIR.exists():
+    if args.skill_dir is not None:
+        validate_skill(args.skill_dir, set(), errors)
+    elif not SKILLS_DIR.exists():
         fail(errors, f"{SKILLS_DIR}: missing skills directory")
     else:
         skill_dirs = [path for path in sorted(SKILLS_DIR.iterdir()) if path.is_dir()]
