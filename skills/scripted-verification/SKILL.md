@@ -5,7 +5,8 @@ description: >
   timings or benchmarks. Use for manual verification steps, retest briefs,
   recurring comparisons, polling or expensive runs. Use measurement guidance
   for noisy or new checks and monitoring guidance for waits, cached results,
-  resource limits or delegated checks. Use eyes-on for visual judgement.
+  resource limits or delegated checks. Use performance to assess a speedup
+  claim and eyes-on for visual judgement.
 ---
 
 # Scripted Verification

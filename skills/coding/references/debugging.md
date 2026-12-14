@@ -2,6 +2,8 @@
 
 Use this guide to fix failing tests, runtime errors, regressions and CI
 failures. For diagnosis alone, use `investigation` and stop at the finding.
+For a performance regression, use `performance` to establish the baseline
+and check the result.
 
 ## Debugging Process
 

@@ -41,6 +41,9 @@ then load the smallest relevant reference set for the task.
 - For an explanation, historical rationale or diagnosis alone, give
   `investigation` the question and available evidence. Return the finding.
   For a requested fix, read [debugging](./references/debugging.md).
+- For benchmarks, performance regressions or optimization, give `performance`
+  the caller's workload and constraints. Use its measurements to decide
+  which changes to keep.
 - For architecture, API design, module boundaries, dependency direction, or
   design-only discussion, read [design](./references/design.md).
 - For a consequential new data model, shared scaffold, or concurrent state,

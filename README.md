@@ -32,6 +32,7 @@ npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
 npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
+npx skills add anthonyposchen/agent-skills --skill performance
 npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
@@ -62,6 +63,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `investigation` | Explain current behavior, trace a decision, test an assumption or diagnose a live symptom or saved trace. Stop at findings for a read-only request. |
 | `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
+| `performance` | Check benchmark claims, locate measured costs and optimize one bottleneck or iterate toward a target. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
 | `skill-authoring` | Create or improve a skill, route work to existing guides and audit duplicated instructions. |
 | `skill-evaluation` | Check discovery separately from task outcomes with matched trials and blinded review. |
@@ -108,6 +110,7 @@ npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
 npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
+npx skills add anthonyposchen/agent-skills --skill performance
 npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
@@ -339,6 +342,9 @@ skills/
     reference.md
     scripts/
   writing/
+    SKILL.md
+    references/
+  performance/
     SKILL.md
     references/
   scripted-verification/
