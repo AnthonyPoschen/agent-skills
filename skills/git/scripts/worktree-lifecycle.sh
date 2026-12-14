@@ -12,7 +12,7 @@ usage() {
   cat <<'EOF'
 Usage:
   worktree-lifecycle.sh sync <branch>
-  worktree-lifecycle.sh cleanup-merged [--apply] [--base <ref>]
+  worktree-lifecycle.sh cleanup-merged [--branch <branch> [--apply]] [--base <ref>]
   worktree-lifecycle.sh remove <branch>
   worktree-lifecycle.sh install-post-merge-hook
 EOF
@@ -53,8 +53,10 @@ target_for_branch() {
 }
 
 require_clean() {
-  local target=$1
-  [ -z "$(git -C "$target" status --porcelain)" ]
+  local target=$1 status
+  shift
+  status=$(git -C "$target" status --porcelain --untracked-files=normal --ignore-submodules=none "$@") || return 1
+  [ -z "$status" ]
 }
 
 require_branch() {
@@ -81,22 +83,32 @@ default_base() {
   local remote base
   remote=$(git -C "$primary" remote | sed -n '1p')
   [ -n "$remote" ] || die 'No remote found; pass --base <ref>.'
-  git -C "$primary" fetch --prune "$remote"
+  git -C "$primary" fetch --prune "$remote" || die "Could not refresh $remote before cleanup"
   base=$(git -C "$primary" symbolic-ref --quiet --short "refs/remotes/$remote/HEAD" 2>/dev/null || true)
   [ -n "$base" ] || die "Remote $remote has no HEAD; pass --base <ref>."
   printf '%s\n' "$base"
 }
 
 cleanup_merged() {
-  local apply=false base='' path branch expected
+  local apply=false base='' selected='' path branch expected
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --apply) apply=true ;;
+      --branch)
+        shift
+        [ -n "${1:-}" ] || die '--branch needs a branch name'
+        [ -z "$selected" ] || die 'Select only one merged branch'
+        selected=$1
+        git check-ref-format --branch "$selected" >/dev/null || die "Invalid branch name: $selected"
+        ;;
       --base) shift; [ "$#" -gt 0 ] || die '--base needs a ref'; base=$1 ;;
       *) die "Unknown cleanup option: $1" ;;
     esac
     shift
   done
+  if [ "$apply" = true ] && [ -z "$selected" ]; then
+    die 'Cleanup requires --branch <confirmed-merged-branch> with --apply'
+  fi
   [ -n "$base" ] || base=$(default_base)
   git -C "$primary" rev-parse --verify --quiet "$base^{commit}" >/dev/null || die "Base does not resolve to a commit: $base"
 
@@ -108,6 +120,7 @@ cleanup_merged() {
     path=$(cd "$path" && pwd -P)
     [ "$path" = "$primary" ] && continue
     branch=$(git -C "$path" branch --show-current)
+    [ -z "$selected" ] || [ "$branch" = "$selected" ] || continue
     if [ -z "$branch" ]; then
       printf 'Skip detached worktree: %s\n' "$path"
       continue
@@ -117,16 +130,16 @@ cleanup_merged() {
       printf 'Skip non-mirrored worktree: %s\n' "$path"
       continue
     fi
-    if ! require_clean "$path"; then
-      printf 'Skip dirty worktree: %s\n' "$path"
+    if ! require_clean "$path" --ignored; then
+      printf 'Skip worktree with local files, changes or unreadable status: %s\n' "$path"
       continue
     fi
-    if ! git -C "$primary" merge-base --is-ancestor "$branch" "$base"; then
+    if ! git -C "$primary" merge-base --is-ancestor "refs/heads/$branch" "$base"; then
       printf 'Keep unmerged branch %s at %s\n' "$branch" "$path"
       continue
     fi
     if [ "$apply" = false ]; then
-      printf 'Would remove merged branch %s at %s\n' "$branch" "$path"
+      printf 'Cleanup candidate %s at %s (confirm the merged branch before applying)\n' "$branch" "$path"
       continue
     fi
     git -C "$primary" worktree remove "$path"
@@ -140,7 +153,7 @@ remove_branch() {
   target=$(target_for_branch "$branch")
   [ -d "$target" ] && registered_worktree "$target" || die "No registered mirrored worktree for $branch at $target"
   require_branch "$target" "$branch"
-  require_clean "$target" || die "Worktree is dirty; not removing: $target"
+  require_clean "$target" --ignored || die "Cannot verify a clean worktree without ignored files: $target"
   git -C "$primary" worktree remove "$target"
   printf 'Removed worktree for %s at %s; kept the branch.\n' "$branch" "$target"
 }
@@ -161,7 +174,12 @@ install_post_merge_hook() {
   cat > "$hook" <<EOF
 #!/bin/sh
 # $marker
-"$script_path" cleanup-merged --apply >/dev/null 2>&1 || true
+[ -n "\${WORKTREE_CLEANUP_BRANCH:-}" ] || exit 0
+ref="refs/heads/\$WORKTREE_CLEANUP_BRANCH"
+git merge-base --is-ancestor "\$ref" HEAD || exit 0
+git merge-base --is-ancestor "\$ref" ORIG_HEAD && exit 0
+[ "\$?" = 1 ] || exit 0
+"$script_path" cleanup-merged --branch "\$WORKTREE_CLEANUP_BRANCH" --apply
 EOF
   chmod +x "$hook"
   printf 'Installed %s\n' "$hook"
