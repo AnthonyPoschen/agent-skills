@@ -10,14 +10,14 @@ and bug fixes.
 - Read the failing output, stack trace, logs, or assertion before editing.
 - Trace from symptom to boundary: input, state, dependency, transformation,
   output, and side effects.
-- Make the smallest fix that addresses the root cause.
-- Rerun the same scenario after the fix and observe the expected outcome.
-- If the bug can recur through a public seam, admit one regression at that
-  seam through the `test-audit` skill. Prove it as Tests in `./principles.md`
-  describes: watch it fail, then confirm the fix makes it pass.
 - For persistence, framework wiring, or service behavior, prefer a real local
   dependency and the normal application path over a stub that cannot prove the
   failure or fix. Load `./verification.md` when choosing the evidence.
+- If the bug can recur through a public seam, apply
+  [Test Decisions](../SKILL.md#test-decisions) to reuse, extend or add one
+  regression there. Observe it fail for the intended reason before the fix.
+- Make the smallest fix that addresses the root cause.
+- Rerun the same scenario after the fix and observe the expected outcome.
 
 ## Fix Rules
 
@@ -37,7 +37,7 @@ and bug fixes.
 - The observed failure is explained.
 - The fix targets the root cause, not just the symptom.
 - The original scenario was rerun and the fixed outcome was observed directly.
-- A bug that can recur through a public seam has one regression at that seam,
-  admitted by the `test-audit` skill. A test that skill rejects was not added.
+- A bug that can recur through a public seam has a verified regression there.
+  Report any missing proof and what prevented it.
 - Apply [Prevent Recurrence](../SKILL.md#prevent-recurrence) to the verified fix.
 - Supporting verification was run or any blocker is reported.

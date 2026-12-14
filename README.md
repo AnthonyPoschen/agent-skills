@@ -62,9 +62,9 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
 | `skill-evaluation` | Evidence based comparison of agent skill triggering and task outcomes using realistic prompts and blinded review. |
 | `writing` | Prose for people: ASD-STE100 Simplified Technical English for every reply, plus plain English guidance for docs, READMEs, RFCs, PR descriptions, and release notes. |
-| `test-behavior-not-implementation` | Call code as its users do and assert the exact result they see; reject loose or call-only assertions. |
+| `test-behavior-not-implementation` | Write assertions that catch distinct observable failures and survive refactoring. Identify checks that add no protection. |
 | `pdf` | Merge, split, fill forms, and extract from PDFs. Vendored Anthropic skill, Apache-2.0. |
-| `test-audit` | Decide whether a proposed or existing test should exist, and prune tests that do not protect a real contract. Delete tautologies that only restate the code. |
+| `test-audit` | Decide whether to add, keep, repair, replace, consolidate or delete tests. Verify that each contract stays covered before removing its last proof. |
 | `xlsx` | Spreadsheets and `.xlsx` formulas. Vendored Anthropic skill, Apache-2.0. |
 
 ## Install

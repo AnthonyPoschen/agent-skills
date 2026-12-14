@@ -1,27 +1,54 @@
 ---
 name: test-behavior-not-implementation
-description: "Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined."
+description: >
+  Write, revise or review test assertions against observable behavior.
+  Identify weak, redundant and implementation-coupled assertions in tests
+  and audits. Use coding for the contract and test-audit for decisions
+  about adding, keeping or removing tests.
 ---
 
 # Test Behavior, Not Implementation
 
-This skill covers how a test asserts. Whether a test should exist at all, and
-tautology tests that copy the code under test, belong to the `test-audit` skill
-and the coding skill's [Tests principle](../coding/references/principles.md#tests).
-Apply those; this skill does not restate them.
+Start with the [contract](../coding/references/principles.md#tests). Exercise
+the public interface with a concrete input. Derive the expected result from
+the requirement. Use the fewest assertions that catch the credible failures.
 
-A test calls the code as its users do and asserts the exact result they see. Rewrite or delete any test that would still pass if every imported function returned `undefined` or a wrong value.
+## Check Each Assertion
 
-These shapes fail that check:
+1. **Break the behavior.** Imagine a plausible wrong result, wrong error,
+   missed effect or duplicate effect. Would the assertion catch it?
+   If the defect slips through, check the input, path and expected result.
+2. **Refactor the internals.** Would the assertion still pass if a helper
+   disappeared or the internal call order changed while the contract held?
+   If it would fail, check the outcome the caller can observe instead.
+3. **Remove the assertion.** Which failure would now escape the remaining
+   checks? Omit redundant assertions. Reassess one at a time so equivalent
+   checks cannot both disappear.
 
-- Loose or no assertion: `toBeDefined`, `toBeTruthy`, `not.toThrow`, `toBeGreaterThan(0)`.
-- Call or absence only: `toHaveBeenCalled`, `not.toHaveBeenCalled`, `toBeUndefined`, `toEqual([])`.
-- Restated constant, config default, table row, or prompt string.
-- Assertions on data the test built, with no call to the subject.
+Reason through these questions first. If the answer is uncertain, try the
+change in an isolated copy and run the focused test. In a review, report
+the gap and proposed fix. [Test-audit](../test-audit/SKILL.md) owns decisions
+about the whole test.
 
-Fix: call the subject in the test body with one concrete input and assert the literal output or effect. For a mock, assert the payload it received. For an absence, also assert the presence on another input. For a constant, test the mechanism that reads it with one input instead of restating the value.
+## Match The Assertion To The Contract
 
-Keep relation checks across table rows (a key in two tables, a parent that exists) and `*.test-d.ts` type checks.
+Treat matcher names as clues. Check what each assertion proves in context.
+
+- **Values.** If the caller needs a specific name, assert that name.
+  `toBeDefined()` and `toBeTruthy()` add nothing to an exact match on
+  `"Anthony"`. If an ID need only be positive, `toBeGreaterThan(0)` suffices.
+- **Absence.** If a search that always returns `[]` would pass, pair
+  `toEqual([])` for a miss with a known hit. Reuse an existing positive
+  control when it already rules out that failure.
+- **Effects.** Check what an external recipient received. A call count
+  matters when duplicate delivery breaks the contract. For
+  `not.toHaveBeenCalled()`, establish that the same path can deliver when
+  allowed. Ignore private helper calls.
+- **Independent evidence.** Reject self-comparisons, copied logic, checks
+  that only inspect the fixture, and mocks that implement the behavior
+  being tested. For a default, exercise the code that applies it.
+- **Static contracts.** A parent key that must exist across tables or a
+  public type checked by `*.test-d.ts` can be the contract itself.
 
 ## Source
 

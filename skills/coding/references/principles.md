@@ -127,7 +127,7 @@ reasonable refactor.
 A test that repeats the implementation is not that proof. If the expected
 value comes from copying the code under test, or from walking the same
 branches, the test only confirms the code was written. That is a tautology.
-Do not add one. Delete one that is already there.
+Reject it as evidence. Identify the behavior that still needs proof.
 
 Prove it at that seam. For a bug, watch the test fail on the unfixed behavior
 for the intended reason, then confirm the fix makes it pass. Exercise the
@@ -140,7 +140,7 @@ JavaScript, Go, or configuration, is a source-text check. That proves behavior
 only when the text itself is the contract, such as a generated artifact or
 another deliberately stable text contract.
 
-Whether to add, keep, or remove a test is the `test-audit` skill.
+Follow [Test Decisions](../SKILL.md#test-decisions) for new and existing tests.
 
 ## Quiet tool output
 

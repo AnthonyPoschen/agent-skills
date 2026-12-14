@@ -9,6 +9,9 @@ description: >
   comments to delete) and type-system-discipline (designing types, reviewing
   function signatures, illegal states, branded IDs, parsing at boundaries).
   Load principles.md and only the references the request needs.
+  Load test-audit before proposing, changing, reviewing or removing a test.
+  Load test-behavior-not-implementation to write, revise or review test
+  assertions.
   After a verified fix, correction, actionable review finding or repeated
   violation, load encode-lessons to decide how to prevent recurrence.
 ---
@@ -21,46 +24,43 @@ then load the smallest relevant reference set for the task.
 ## Routing
 
 - For any implementation, refactor, review, debug, or design task, read
-  `./references/principles.md`. It owns the shared decision rules. The other
-  references add task steps and point back there.
+  [principles](./references/principles.md). It owns the shared decisions.
+  The other references add task steps.
 - For writing new code or extending behavior, read
-  `./references/implementation.md`.
+  [implementation](./references/implementation.md).
 - For refactoring, cleanup, simplification, extraction, restructuring, or
-  rewrite work, read `./references/refactoring.md`.
+  rewrite work, read [refactoring](./references/refactoring.md).
 - For code review, PR review, diff critique, or risk assessment, read
-  `./references/review.md`.
+  [review](./references/review.md).
 - For debugging, failing tests, regressions, runtime errors, CI failures, or
-  bug fixes, read `./references/debugging.md`.
+  bug fixes, read [debugging](./references/debugging.md).
 - For architecture, API design, module boundaries, dependency direction, or
-  design-only discussion, read `./references/design.md`.
+  design-only discussion, read [design](./references/design.md).
 - For a consequential new data model, shared scaffold, or concurrent state,
-  also read `./references/foundations.md`.
+  also read [foundations](./references/foundations.md).
 - For a new application or subsystem, source file placement, package or module
   placement, file moves, file splits, or layout discussion, read
-  `./references/file-organization.md`.
+  [file organization](./references/file-organization.md).
 - For Go code, application layout, package placement, or Go file organization,
-  also read `./references/go.md`.
+  also read [Go](./references/go.md).
 - For choosing the kind of check, especially for persistence, framework,
-  service, CLI, or UI behavior, read `./references/verification.md`.
+  service, CLI, or UI behavior, read [verification](./references/verification.md).
 - Before calling a change done, prove the observable outcome in
-  `./references/principles.md`. When a person can see or operate the result,
-  also load the `eyes-on` skill and finish its loop.
+  [principles](./references/principles.md). When a person can see or operate
+  the result, also load the `eyes-on` skill and finish its loop.
 - When the task is to create a project verification skill from the codebase,
   load `create-verification-skill`. When the task is to audit or update an
   existing one, load `maintain-verification-skill`.
-- Whether to add, keep, or remove a test is the `test-audit` skill, including
-  a test this task is about to write. It runs with this skill. The Tests
-  section of `./references/principles.md` owns what a test protects and how it
-  proves that.
-- For shared code-quality rules, read `./references/standards.md` whenever
-  writing or changing code, and as needed during review/design.
+- Read [standards](./references/standards.md) when changing code and as
+  needed during review or design.
 - For auditing a diff or files for comments, or deciding whether a comment
-  should stay, read `./references/no-comments.md`.
+  should stay, read [no comments](./references/no-comments.md).
 - For designing types, reviewing a function signature, or writing code in a
-  statically-typed language, read `./references/type-system-discipline.md`.
+  statically-typed language, read
+  [type system discipline](./references/type-system-discipline.md).
 - For assertion strategy (invariant checks, debug-vs-production assert
-  decisions, and fail-fast contracts), read `./references/assertions.md` when
-  writing or reviewing code that validates internal assumptions.
+  decisions, and fail-fast contracts), read [assertions](./references/assertions.md)
+  when writing or reviewing code that validates internal assumptions.
 
 If a loaded reference describes ordered phases, run every remaining phase until
 its completion check. Load the next reference when that phase starts. Do not
@@ -85,6 +85,17 @@ decision it owns. If an existing operation can express that decision directly,
 extend it instead of creating a parallel path. Verify the resulting workflow at
 its public boundary, including realistic content and the states that change the
 user's next action.
+
+## Test Decisions
+
+1. Name the [contract](./references/principles.md#tests), the failure and
+   the [boundary that can expose it](./references/verification.md).
+2. Give [test-audit](../test-audit/SKILL.md) that evidence and any existing
+   coverage. It decides whether a test earns its place and what to do with it.
+3. [Check each assertion](../test-behavior-not-implementation/SKILL.md#check-each-assertion)
+   against the expected result at that boundary.
+4. [Prove the outcome](./references/principles.md#prove-the-outcome) even
+   when existing coverage suffices or no permanent test is warranted.
 
 ## Comments Become Structure
 

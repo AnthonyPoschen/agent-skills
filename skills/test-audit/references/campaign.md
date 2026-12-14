@@ -1,9 +1,18 @@
 # Campaign
 
-Use this when the audit covers a subsystem, a package, or a budget the user
-set. Retention, the evidence record, validation, and the budget rule in
-[SKILL.md](../SKILL.md) apply to every step. This file is the order of work.
-Finish a step before starting the next.
+Apply the [decision order](../SKILL.md#existing-tests) and the
+[focused audit evidence requirements](focused-audit.md) throughout. For an
+audit alone, report the plan after step 4. Perform the remaining edits only
+within the requested scope.
+
+## Budget
+
+When the user sets a budget, such as a fraction of a subsystem, continue in
+coherent batches until the budget is met or the remaining candidates fail the
+evidence bar. Stopping after the first obvious file leaves the rest of the
+budget undone. Use only a budget the user set. Report coverage when the
+project already measures it. The evidence record decides whether a contract
+survived.
 
 ## 1. Baseline
 
@@ -29,8 +38,8 @@ declaration. Mark a table once unless its rows need different marks.
 
 - `R`: retain. Name the contract and the bug it catches. A move to a clearer
   file stays `R`.
-- `F`: retain the contract, but repair the assertion. A negative that passes
-  when only one of several conditions is missing is this mark.
+- `F`: repair a weak assertion or replace a test at the wrong boundary.
+  Name the failure the new check must catch.
 - `C`: consolidate. Name the owner that absorbs the assertion: a sibling table
   row, a stronger boundary suite, or a shared owner elsewhere.
 - `D`: delete. Name the proof that remains, or why no contract exists.
@@ -54,10 +63,12 @@ cut unlocks.
 ## 5. Cutover
 
 Edit one lane at a time. Serialize edits to shared harnesses and support files
-through one owner. With each lane, remove the test-only seams it unlocks.
-Register a moved suite where CI or a test inventory lists files.
+through one owner. Verify each keeper catches the relevant failure before
+removing the old proof or its test-only seams. Register a moved suite where
+CI or a test inventory lists files.
 
-Done when every lane plan is applied and each lane's keepers pass.
+Done when every lane plan is applied and its keepers pass, apart from
+documented baseline failures tracked separately.
 
 ## 6. Preservation review
 
@@ -73,10 +84,10 @@ every restored contract has a caught mutation.
 
 ## 7. Product defects
 
-A baseline failure that survives into a keeper is a bug. Fix it at its owner
-as separate work from the deletion, and prove it through the real flow. Run a
-control that reverts the fix and shows the old behavior. Record an unrelated
-product discrepancy as a follow-up.
+Investigate a baseline failure that survives into a keeper. Preserve the
+failing case. For a confirmed defect in scope, fix the owner separately
+from the deletion and prove the fix through the real flow. Compare against
+the unfixed behavior. Report out-of-scope defects as follow-ups.
 
 Done when each repaired defect has a failing control and a passing candidate
 on the same harness.
@@ -87,7 +98,7 @@ When the campaign has been open across upstream changes, bring those changes
 in and port any new contract into the keeper. Confirm a regression added
 upstream still has a home. Rerun the subsystem's checks on the merged head.
 
-Report with the handoff in [SKILL.md](../SKILL.md), plus:
+Include the [audit handoff](focused-audit.md#handoff) and these campaign results.
 
 - Baseline and final test and test-support line counts, with production counted
   separately.

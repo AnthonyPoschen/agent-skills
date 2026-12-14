@@ -35,12 +35,11 @@ Style-only comments are secondary unless they hide a real maintainability risk.
 - Raise a verification finding when a meaningful changed behavior remains
   unproven and there is a concrete practical proof path. A bug fix that can
   recur through a public seam without one regression at that seam is a
-  finding. What that test protects follows Tests in `./principles.md`. Whether
-  to request, keep, or remove a test follows the `test-audit` skill. Do not
-  request a test that skill rejects.
-- Treat a removed or changed test as a finding only when it abandons a stable
-  contract from Tests in `./principles.md`. Do not preserve a test that
-  `test-audit` says to remove.
+  finding. Apply [Test Decisions](../SKILL.md#test-decisions) before
+  recommending a test.
+- For a changed or removed test, check what still catches the original
+  failure. Flag the loss of proof for a contract that still holds.
+  Keep the review advisory unless the user requested fixes.
 - For actionable findings, apply [Prevent Recurrence](../SKILL.md#prevent-recurrence).
   Include any proposed safeguard with the finding. Leave implementation to
   the author unless the user also requested fixes.
