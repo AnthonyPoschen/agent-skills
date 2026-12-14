@@ -48,7 +48,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `domain-modeling` | Sharpen domain terminology and ADRs; optionally refresh short living alignment docs when the repo declares them. |
 | `frontend-design` | Product-fit frontend design and implementation workflow for polished, usable web interfaces. |
 | `git` | Commits, worktrees, and releases: commit boundaries and messages, a mirrored worktree layout, and release notes, versions, and tags (CalVer when no convention exists). |
-| `encode-lessons` | Turn recurring corrections and preventable mistakes into the smallest durable guard. Capture one verified lesson, or refresh existing lessons for staleness. |
+| `encode-lessons` | Choose the strongest reliable safeguard and make the right path easy to find. Investigate repeated violations and reassess stale rules and guidance. |
 | `handoff` | Brief a fresh agent or cloud agent with a short pointer-first handoff, or resume only the named handoff. |
 | `experience-first` | Keep product, interface, and API decisions focused on the consumer's core workflow. |
 | `eyes-on` | Look at a rendered change the way a person would before calling it done; save and read screenshots of the running surface. |
@@ -57,7 +57,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
 | `in-your-own-words` | Restate the user goal, problem, constraints, and done check in plain words before non-trivial work. |
-| `lint-rules` | Shared custom lint rules for Go, Rust, Kubernetes and CSS, each with a failing example, plus how to write and contribute new ones. |
+| `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
 | `skill-evaluation` | Evidence based comparison of agent skill triggering and task outcomes using realistic prompts and blinded review. |

@@ -1,125 +1,128 @@
 ---
 name: encode-lessons
 description: >
-  Use when a correction, failure, workaround, or instruction recurs, or when a
-  costly mistake could be prevented structurally. Encode the lesson in the
-  smallest durable guard instead of relying on someone to remember it. Capture
-  one lesson, or refresh lessons for staleness.
+  Decide how to prevent a verified defect, correction, review finding,
+  repeated violation, workaround or missed instruction from recurring.
+  Also use before recording a recurring warning or when refreshing stale
+  safeguards and guidance. Load lint-rules for static checks, test-audit
+  for test decisions and writing for guidance.
 ---
 
 # Encode Lessons in Structure
 
-A repeated correction is evidence that attention is the wrong control. When a
-small durable mechanism can prevent the same mistake, prefer it to another
-reminder.
+Work on one verified problem at a time. In a review, recommend changes only.
+During implementation, fix the cause within scope. Report any remaining risk
+and the specific change needed beyond that scope.
 
-## Choose Capture Or Refresh
+## Decide What Needs Prevention
 
-Do one job per run.
+Identify the failure, who owns the decision and what the fix already proves.
+For a minor isolated slip, fix it and stop. A repeatable pattern or a single
+costly mistake can justify prevention.
 
-- **Capture** records the lesson of one solved, verified problem. This is the
-  default after a fix, review finding, or costly miss. A session with several
-  lessons gets several sequential captures. Do not batch them into one write.
-- **Refresh** audits lessons that already exist (written learnings, standards,
-  lint rules, and tests that exist only to hold a lesson) against the current
-  tree. Use it when asked to clean up, dedupe, or check lessons for drift, or
-  when a named set of lessons may be stale. Refresh does not hunt for new
-  lessons. It updates or removes what no longer earns its place.
+Make two decisions independently. **What stops the mistake?** Then **how will
+the next person or agent find the right path before hitting the guard?** An
+existing check may answer only the first question.
 
-An existing lesson that would now mislead is a capture of a correction: update
-that lesson instead of adding a second one.
+## Choose Enforcement
 
-## Decide Whether The Lesson Is Durable
+For each distinct risk, take the first tier that reliably covers it. Within
+that tier, use the smallest effective change. Credit existing protection.
 
-Treat a human correction, preventable failure, repeated workaround, or missed
-instruction as a learning signal. Classify it before changing the system:
+- **A. Make the mistake impossible.** Use types, ownership or an API that
+  cannot construct the invalid state. A helper callers can bypass is guidance.
+- **B. Reject it statically.** Use a compiler, lint rule, schema or validator.
+  Give [lint-rules](../lint-rules/SKILL.md) the forbidden pattern and a
+  similar valid case. Introduce tooling where needed.
+- **C. Reject it at runtime.** Validate external input at the boundary or
+  check a dynamic invariant before the operation can cause harm.
+- **D. Detect incorrect behaviour.** Exercise the observable contract with a
+  regression test, integration test or deterministic verification. Apply
+  [test-audit](../test-audit/SKILL.md) to proposed tests. Reuse any decision
+  already made during the fix.
+- **E. Require judgement.** Give the reviewer a concrete decision, the
+  evidence to inspect and the exceptions that matter.
 
-- **One-off:** fix the immediate problem. Do not create a permanent rule for a
-  minor isolated event.
-- **Recurring or costly:** find the smallest guard that prevents the pattern.
-- **Requires judgment:** keep a clear instruction. Make the failure mode and
-  the decision it requires obvious.
+Keep independent obligations. A typed model still needs validation where raw
+input enters. A regression test can prove a caller times out when a server
+stalls. A lint rule can reject `http.DefaultClient` in every new caller.
+Neither proves the other's claim. Preserve required regression coverage.
 
-Do not confuse a vague preference with a proven pattern. A single high-risk or
-high-cost mistake can still justify a durable guard.
+For an automated guard, prove it prevents or detects the failure and still
+allows a similar valid case. For a judgement call, walk through both cases
+with the review criteria.
 
-Run this check before writing anything, and again after a stronger form
-lands. Keep the lesson only when the finished change still hides the reason:
-a reader of the code, tests, and docs would miss why the wrong path was taken,
-and would be likely to make the same mistake or repeat the investigation. A
-large diff, a long session, or a finished task is not enough. If the check
-fails, write nothing and say why.
+Give feedback as early as practical. Name the problem, explain the risk and
+show the fix. Link a working example when useful. Keep this evidence in the
+diagnostic, fixtures or catalog so a maintainer can reassess the guard later.
 
-## Pick The Cheapest Durable Form
+## Make The Right Path Easy
 
-Prefer a mechanism that prevents the wrong path over text that asks someone not
-to take it. Take the first form that holds:
+Start at A even if enforcement already works. Use the first option that
+solves the friction. Combine options only for distinct needs. If the right
+path is already obvious and easy, add nothing.
 
-1. **Test.** A test can fail on the defect's shape, runs where this repo
-   already runs tests, and its failure tells the reader what to fix.
-2. **Lint rule.** A lint, type, or CI check the repo already runs can reject
-   the pattern. Tighten an existing rule before adding one. A new custom rule
-   counts only where the repo already has a place to write rules.
-3. **Standard.** No check can hold it, but an author must avoid it while
-   writing and a reviewer can see it in a diff. Add one condition to the
-   nearest existing standards or instruction file, in that file's style. Do
-   not create a standards file that the repo does not have.
-4. **Written learning.** Use this only for reasoning a test, lint rule, or
-   standard cannot carry, such as a measured fact or a rejected alternative.
-   Point at the stronger form when one exists.
+- **A. Safe defaults.** Generate a valid configuration, choose a safe default
+  or apply an unambiguous automatic fix.
+- **B. A ready-to-use path.** Provide a canonical helper, template, Make target
+  or working reference implementation.
+- **C. A repo-local skill.** Teach the workflow before the decision. Name the
+  task in its description and give a short, positive example using the
+  project's actual commands or APIs.
+- **D. A short `AGENTS.md` instruction.** State a constraint that applies
+  broadly or point to the relevant workflow.
+- **E. Rationale.** Preserve a measured result, exception or rejected
+  alternative when someone would otherwise repeat the investigation.
 
-When the current change can make the invalid state impossible through data
-shape, types, ownership, or one canonical helper, do that in the layer that
-owns the failure. That outranks a written learning, and it outranks a test
-that only restates an impossible state. Choose the smallest mechanism that is
-reliable for the actual risk. Do not build a framework, tool, or policy layer
-for a minor one-off preference.
+Update the nearest useful resource or create a focused one where needed.
+Use [writing](../writing/SKILL.md) for prose. Trim duplicate warnings while
+keeping guidance that helps someone succeed on the first attempt.
 
-If a test, lint rule, or standard already states the lesson, the counterfactual
-has failed. Do not add a written learning that repeats it.
+For the timeout case, provide a client with a safe timeout. If agents still
+miss it when adding integrations, show one real call in the repo's
+integration skill. Keep the check for callers that bypass the client.
 
-## Close The Loop
+## Investigate Repeated Violations
 
-When a durable guard is justified:
+Trace a recent violation from the task to the first feedback. Fix the source
+of friction even when the check caught the mistake.
 
-1. Put it in the layer that owns the failure.
-2. Prove the guard catches the bad path or makes it impossible.
-3. Remove or shorten any redundant reminder, while keeping useful rationale,
-   exceptions, and user-facing documentation.
-4. Leave the surrounding code, tooling, or skill easier to follow than before.
+- Agents miss the same step. Check which instructions they saw. Fix the
+  local skill's description or move the example ahead of the decision.
+- Callers keep writing the same workaround. Improve the default or helper.
+- Suppressions accumulate. Inspect real hits, correct genuine violations and
+  narrow false positives with a passing example.
+- Only CI catches the problem. Make the same check available earlier locally.
 
-On refresh, re-apply the counterfactual to each lesson in scope. Delete or
-shorten a lesson the current code, tests, or docs already make obvious. Update
-a lesson that contradicts the tree. Leave a lesson that still passes the bar.
-Report each keep, update, and removal in a few lines. Do not open unrelated
-rewrites.
+Replay the task from a fresh starting point. Verify the preferred path works
+and the guard still catches misuse. Where history is available, compare
+repeat violations and suppressions after the change. Report any remaining gap.
 
-When the guard reaches beyond the current task's natural scope, report the
-specific pattern and proposed guard. Do not start an unrelated framework or
-repository-wide migration without approval.
+## Refresh Existing Lessons
 
-## Avoid Weak Learning
+Audit only the requested safeguards and guidance. Use the original failure,
+reason, preferred alternative, examples and recent hits or suppressions.
 
-- Do not promise to "remember" a recurring correction without recording or
-  enforcing it.
-- Do not fix one instance while leaving a known repeatable cause untouched.
-- Do not record a lesson without giving it a concrete owner and next action.
-- Do not preserve explanatory text that only repeats what a reliable mechanism
-  now guarantees.
-- Do not capture a lesson the final code, tests, and docs already explain.
-- Do not refresh by appending a new summary of lessons that are still accurate.
+Ask what could go wrong today if the guard disappeared. Check whether the
+risk still exists, a stronger mechanism covers it, and the recommended fix
+still works. Zero hits alone cannot distinguish prevention from obsolescence.
+
+Keep useful protection. Correct stale instructions and noisy checks. Remove
+a redundant guard only after verifying replacement coverage or showing the
+risk is gone. Reassess guidance separately. Report each decision and its
+evidence briefly.
 
 ## Source
 
 Adapted from Pstack's
 [Encode Lessons in Structure principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md).
 
-The durable-bar counterfactual, capture versus refresh, and cheapest-form
-order are adapted from EveryInc/compound-engineering-plugin
+The checks for lasting value and the distinction between capture and refresh
+are adapted from EveryInc/compound-engineering-plugin
 `skills/ce-compound@8e5d1c87613f484a5bdfeacedf86a7aaaccfa264`, MIT.
 
 ## Related
 
-- A comment that states a contract is a lesson waiting for a guard. The
-  `coding` skill's comment rules and the [no-comments reference](../coding/references/no-comments.md) send those here.
+- [Comment audits](../coding/references/no-comments.md) can reveal constraints
+  worth protecting.
 - `scripted-verification` when the repeated work is judging results.

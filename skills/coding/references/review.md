@@ -41,6 +41,9 @@ Style-only comments are secondary unless they hide a real maintainability risk.
 - Treat a removed or changed test as a finding only when it abandons a stable
   contract from Tests in `./principles.md`. Do not preserve a test that
   `test-audit` says to remove.
+- For actionable findings, apply [Prevent Recurrence](../SKILL.md#prevent-recurrence).
+  Include any proposed safeguard with the finding. Leave implementation to
+  the author unless the user also requested fixes.
 
 ## Output Format
 
@@ -65,13 +68,3 @@ Brief context only.
 ```
 
 If there are no findings, say so clearly and mention residual risk or test gaps.
-
-## After The Review
-
-When the review surfaces a bug or a correction the author must make, ask
-whether a lint rule could have caught it. If yes, follow the `lint-rules`
-skill to add it (or set up lint if the repo has none).
-
-End-of-task summary must include one of:
-`lint rule: added <name>` or `lint rule: skipped: <why>`.
-

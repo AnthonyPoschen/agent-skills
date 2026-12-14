@@ -9,6 +9,8 @@ description: >
   comments to delete) and type-system-discipline (designing types, reviewing
   function signatures, illegal states, branded IDs, parsing at boundaries).
   Load principles.md and only the references the request needs.
+  After a verified fix, correction, actionable review finding or repeated
+  violation, load encode-lessons to decide how to prevent recurrence.
 ---
 
 # Coding
@@ -86,20 +88,16 @@ user's next action.
 
 ## Comments Become Structure
 
-Write no comments by default. Turn a would-be comment into a type, test or
-lint rule. To audit existing comments, follow
-[no-comments](./references/no-comments.md). Use the `encode-lessons` skill to choose the guard, and see
-[standards](./references/standards.md#comments-and-docs).
+Write no comments by default. Express the contract in the code where possible.
+Follow [standards](./references/standards.md#comments-and-docs) and
+[no-comments](./references/no-comments.md) for exceptions and audits.
 
-## Custom Lint Rules
+## Prevent Recurrence
 
-After fixing a bug or receiving a correction, ask whether a lint rule could
-have caught it. If yes, follow the `lint-rules` skill to add it (or set up
-lint if the repo has none). Stock linters are the baseline; recurring bad
-patterns become custom rules with a failing example and a catalog entry.
-
-End-of-task summary must include one of:
-`lint rule: added <name>` or `lint rule: skipped: <why>`.
+Give [encode-lessons](../encode-lessons/SKILL.md) the failure, its cause,
+what the fix and existing checks cover, and how the next caller would find
+the preferred path. Keep reviews advisory. For fixes, implement and verify
+the selected safeguards and guidance within scope.
 
 ## Example Lookup
 

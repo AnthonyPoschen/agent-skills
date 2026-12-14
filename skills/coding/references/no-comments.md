@@ -13,7 +13,7 @@ Use the caller's files or diff. Otherwise use the current diff, including the wo
 2. Audit scoped lint and type suppressions. Correctness or safety suppressions must be fixed, not kept.
 3. Fix trivial findings directly by deleting a dead path, dropping a parameter, or using the real API. If a fix needs a new shape, sketch it first, then implement.
 4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. Never bolt on symptom guards.
-5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Offer the cheapest in-scope type, runtime check, test, or CI lint (see the `encode-lessons` skill). Wait for approval unless the caller pre-approved. If approved, encode then delete. Otherwise delete and report the constraint open.
+5. For a constraint such as `do not change wording`, establish what would break. Apply [Prevent Recurrence](../SKILL.md#prevent-recurrence) to that risk. Verify the approved replacement before removing the reminder. If the constraint remains open, preserve its rationale and report the gap.
 6. Report the deletion count, kept comments with their proof, fixes, encodings, unenforced constraints, and other open work.
 
 ## Source

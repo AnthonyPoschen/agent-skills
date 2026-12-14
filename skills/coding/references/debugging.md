@@ -39,4 +39,5 @@ and bug fixes.
 - The original scenario was rerun and the fixed outcome was observed directly.
 - A bug that can recur through a public seam has one regression at that seam,
   admitted by the `test-audit` skill. A test that skill rejects was not added.
+- Apply [Prevent Recurrence](../SKILL.md#prevent-recurrence) to the verified fix.
 - Supporting verification was run or any blocker is reported.
