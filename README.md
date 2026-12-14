@@ -26,6 +26,7 @@ npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
+npx skills add anthonyposchen/agent-skills --skill skill-authoring
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
@@ -60,7 +61,8 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
-| `skill-evaluation` | Evidence based comparison of agent skill triggering and task outcomes using realistic prompts and blinded review. |
+| `skill-authoring` | Create or improve a skill, route work to existing guides and audit duplicated instructions. |
+| `skill-evaluation` | Check discovery separately from task outcomes with matched trials and blinded review. |
 | `writing` | Prose for people: ASD-STE100 Simplified Technical English for every reply, plus plain English guidance for docs, READMEs, RFCs, PR descriptions, and release notes. |
 | `test-behavior-not-implementation` | Write assertions that catch distinct observable failures and survive refactoring. Identify checks that add no protection. |
 | `pdf` | Merge, split, fill forms, and extract from PDFs. Vendored Anthropic skill, Apache-2.0. |
@@ -98,6 +100,7 @@ npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
+npx skills add anthonyposchen/agent-skills --skill skill-authoring
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
@@ -336,6 +339,9 @@ skills/
     SKILL.md
     references/
     scripts/
+  skill-authoring/
+    SKILL.md
+    references/
   skill-evaluation/
     SKILL.md
   xlsx/
