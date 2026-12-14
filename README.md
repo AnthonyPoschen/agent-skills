@@ -24,6 +24,7 @@ npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill investigation
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
 npx skills add anthonyposchen/agent-skills --skill skill-authoring
@@ -58,6 +59,7 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
 | `in-your-own-words` | Restate the user goal, problem, constraints and done check on request or when intent is unclear. |
+| `investigation` | Explain current behavior, trace a decision, test an assumption or diagnose a live symptom or saved trace. Stop at findings for a read-only request. |
 | `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
@@ -98,6 +100,7 @@ npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill investigation
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
 npx skills add anthonyposchen/agent-skills --skill skill-authoring
@@ -317,6 +320,9 @@ skills/
     *.md reference files, validators, report-schema.json
   in-your-own-words/
     SKILL.md
+  investigation/
+    SKILL.md
+    references/
   lint-rules/
     SKILL.md
     CATALOG.md

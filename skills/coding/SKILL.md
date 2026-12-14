@@ -38,8 +38,9 @@ then load the smallest relevant reference set for the task.
   rewrite work, read [refactoring](./references/refactoring.md).
 - For code review, PR review, diff critique, or risk assessment, read
   [review](./references/review.md).
-- For debugging, failing tests, regressions, runtime errors, CI failures, or
-  bug fixes, read [debugging](./references/debugging.md).
+- For an explanation, historical rationale or diagnosis alone, give
+  `investigation` the question and available evidence. Return the finding.
+  For a requested fix, read [debugging](./references/debugging.md).
 - For architecture, API design, module boundaries, dependency direction, or
   design-only discussion, read [design](./references/design.md).
 - For a consequential new data model, shared scaffold, or concurrent state,
