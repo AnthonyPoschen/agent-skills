@@ -35,15 +35,33 @@ message: >-
 { path = "std::thread::sleep", reason = "fixed sleeps waste time when fast and flake when slow; wait on an event or a bounded deadline" },
 ```
 
+## Give Fast Feedback
+
+Prefer the earliest reliable feedback available. Surface diagnostics in the
+editor or language server, offer safe automatic fixes, then provide a fast
+local check for changed files where accurate. Include the check in project
+validation or pre-commit and run the same rule in CI to block regressions.
+Use the stages the project supports. Verify the actual command exits nonzero
+on a violation and succeeds on the valid alternative.
+
+Test the rules separately from the application. With Semgrep, keep paired
+rules and fixtures in `lint/semgrep/`. The fixture test verifies expected
+matches. The project scan must fail on findings and skip its own fixtures.
+
+```sh
+semgrep --test lint/semgrep &&
+  semgrep --error --config lint/semgrep --exclude vendor --exclude lint/semgrep
+```
+
 ## Apply The Rules To A Repo
 
 1. Detect languages: `go.mod` (Go), `Cargo.toml` (Rust), Kubernetes YAML
    (`kind:` + `apiVersion:`, kustomize or Helm output), CSS (`*.css` or a
    Stylelint config).
-2. Go: enable golangci-lint with the settings in
-   [rules/go/golangci.yml](rules/go/golangci.yml). Copy the `*.yml` files in
-   [rules/go/semgrep/](rules/go/semgrep/) to `lint/semgrep/` and run
-   `semgrep --config lint/semgrep --exclude vendor`.
+2. For Go, merge the relevant [golangci-lint settings](rules/go/golangci.yml).
+   Copy selected [Semgrep rules and fixtures](rules/go/semgrep/) together
+   into `lint/semgrep/testdata/` so Go tooling skips the intentional violations.
+   Run the [two checks](#give-fast-feedback) from the project root.
 3. Rust: merge [rules/rust/Cargo-lints.toml](rules/rust/Cargo-lints.toml) into
    `[workspace.lints]` and opt in library crates only, as its header says, and
    merge [rules/rust/clippy.toml](rules/rust/clippy.toml) into `clippy.toml`.
@@ -51,8 +69,8 @@ message: >-
    new code first: the cast lints alone hit hundreds of existing `as` casts.
    Land the config with the current hits allowed at crate level, block new
    ones in CI, then remove the allows as you burn them down.
-4. Kubernetes: run kubeconform as in [rules/k8s/README.md](rules/k8s/README.md)
-   and copy the `*.yml` files in [rules/k8s/semgrep/](rules/k8s/semgrep/).
+4. For Kubernetes, run [kubeconform](rules/k8s/README.md)
+   and copy selected [rules and fixtures](rules/k8s/semgrep/) together.
    Run them on rendered output (`kustomize build`), so placeholder image names
    are already replaced.
 5. CSS: copy [rules/css/](rules/css/) (or merge
@@ -113,7 +131,7 @@ skills/lint-rules/scripts/max-file-size.sh --max-bytes 150000 --baseline path/to
 5. Add the rule, its failing example and a catalog row (rule, why, bad
    example, date, origin, hits) in the same PR as the fix. If the repo has no
    `lint/` yet, scaffold the minimum: `lint/semgrep/` plus one CI step running
-   `semgrep --test lint/semgrep && semgrep --error --config lint/semgrep`, or
+   [both Semgrep checks](#give-fast-feedback), or
    a `[lints.clippy]` table plus `clippy.toml`.
 6. Wire it into CI so a violation fails the build.
 7. Delete any AGENTS.md, doc, skill or comment text the rule now enforces.
