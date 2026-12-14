@@ -5,7 +5,8 @@ description: >
   implementation, refactoring, debugging, code review, tests, CI fixes,
   package/build files, scripts, migrations, generated-code inputs,
   infrastructure-as-code, PR/diff discussion, and software architecture or
-  design planning. Also covers no-comments (auditing a diff or files for
+  design planning, including multi-phase plans and staged migrations.
+  Also covers no-comments (auditing a diff or files for
   comments to delete) and type-system-discipline (designing types, reviewing
   function signatures, illegal states, branded IDs, parsing at boundaries).
   Load principles.md and only the references the request needs.
@@ -25,6 +26,9 @@ then load the smallest relevant reference set for the task.
 
 ## Routing
 
+- For work across dependent changes, repositories or releases, use the
+  [multi-phase plan](./references/multi-phase-plan.md). Separate a request
+  for the plan from permission to carry it out.
 - For any implementation, refactor, review, debug, or design task, read
   [principles](./references/principles.md). It owns the shared decisions.
   The other references add task steps.
