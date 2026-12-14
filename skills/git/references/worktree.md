@@ -87,10 +87,12 @@ Treat a worktree as the checkout for one branch for its full lifetime.
    inspect with `git worktree list` and run `git worktree prune` only when the
    stale entries are understood.
 
-Run `worktree-lifecycle.sh cleanup-merged` without `--apply` to preview
-candidates. Both cleanup and explicit removal preserve worktrees with tracked
-changes, untracked or ignored files, or unreadable status. Report skipped
-worktrees and leave their files intact.
+For an inventory across locations, [audit all worktrees](worktree-cleanup.md).
+Use `worktree-lifecycle.sh cleanup-merged` without `--apply` to preview
+only mirrored branches against the locally known base. Confirm the branch
+and current merge evidence before applying cleanup. Both cleanup and
+explicit removal preserve worktrees with tracked changes, untracked or
+ignored files, or unreadable status. Explain each skipped checkout.
 
 ## Automate local merge cleanup
 

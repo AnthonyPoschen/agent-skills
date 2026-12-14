@@ -55,7 +55,7 @@ target_for_branch() {
 require_clean() {
   local target=$1 status
   shift
-  status=$(git -C "$target" status --porcelain --untracked-files=normal --ignore-submodules=none "$@") || return 1
+  status=$(git --no-optional-locks -C "$target" status --porcelain --untracked-files=normal --ignore-submodules=none "$@") || return 1
   [ -z "$status" ]
 }
 
@@ -83,14 +83,16 @@ default_base() {
   local remote base
   remote=$(git -C "$primary" remote | sed -n '1p')
   [ -n "$remote" ] || die 'No remote found; pass --base <ref>.'
-  git -C "$primary" fetch --prune "$remote" || die "Could not refresh $remote before cleanup"
+  if [ "$1" = true ]; then
+    git -C "$primary" fetch --no-prune "$remote" || die "Could not refresh $remote before cleanup"
+  fi
   base=$(git -C "$primary" symbolic-ref --quiet --short "refs/remotes/$remote/HEAD" 2>/dev/null || true)
   [ -n "$base" ] || die "Remote $remote has no HEAD; pass --base <ref>."
   printf '%s\n' "$base"
 }
 
 cleanup_merged() {
-  local apply=false base='' selected='' path branch expected
+  local apply=false base='' selected='' path branch expected field locked
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --apply) apply=true ;;
@@ -109,10 +111,19 @@ cleanup_merged() {
   if [ "$apply" = true ] && [ -z "$selected" ]; then
     die 'Cleanup requires --branch <confirmed-merged-branch> with --apply'
   fi
-  [ -n "$base" ] || base=$(default_base)
+  [ -n "$base" ] || base=$(default_base "$apply")
   git -C "$primary" rev-parse --verify --quiet "$base^{commit}" >/dev/null || die "Base does not resolve to a commit: $base"
 
-  while IFS= read -r path; do
+  while IFS= read -r -d '' field; do
+    case "$field" in
+      "worktree "*) path=${field#worktree }; locked=false; continue ;;
+      locked|"locked "*) locked=true; continue ;;
+      ?*) continue ;;
+    esac
+    if [ "$locked" = true ]; then
+      printf 'Skip locked worktree: %s\n' "$path"
+      continue
+    fi
     if [ ! -d "$path" ]; then
       printf 'Skip missing worktree: %s; run git worktree prune after inspection\n' "$path"
       continue
@@ -145,7 +156,7 @@ cleanup_merged() {
     git -C "$primary" worktree remove "$path"
     git -C "$primary" branch -d "$branch"
     printf 'Removed merged branch %s at %s\n' "$branch" "$path"
-  done < <(git -C "$primary" worktree list --porcelain | sed -n 's/^worktree //p')
+  done < <(git -C "$primary" worktree list --porcelain -z)
 }
 
 remove_branch() {

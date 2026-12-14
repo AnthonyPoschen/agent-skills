@@ -9,7 +9,7 @@
     "install-git-hooks": "sh scripts/install-git-hooks.sh",
     "link-skills": "sh scripts/link-agent-skills.sh",
     "check-tmp": "bash scripts/check-fixed-tmp.sh && bash tests/agent-tmp-test.sh && bash tests/quiet-run-test.sh",
-    "test-skills": "python3 tests/validate-references-test.py && bash tests/worktree-cleanup-test.sh && bash tests/makefile-examples-test.sh && bash tests/verdict-test.sh && bash tests/sync-skills-test.sh",
+    "test-skills": "python3 tests/validate-references-test.py && bash tests/worktree-cleanup-test.sh && python3 tests/worktree-audit-test.py && bash tests/makefile-examples-test.sh && bash tests/verdict-test.sh && bash tests/sync-skills-test.sh",
     "validate": "python3 scripts/validate-skills.py && python3 scripts/validate-plugin-manifests.py && python3 scripts/validate-third-party-pins.py"
   }
 }

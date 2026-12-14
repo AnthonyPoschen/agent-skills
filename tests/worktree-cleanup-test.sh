@@ -27,6 +27,13 @@ if cleanup --apply; then
   echo "Unscoped cleanup must refuse to apply" >&2
   exit 1
 fi
+git worktree lock "$trees/next"
+preview=$(cleanup)
+if [[ $preview == *"Cleanup candidate next "* || $preview != *"Cleanup candidate feature/done "* ]]; then
+  echo "Preview failed to distinguish locked and unlocked branches" >&2
+  exit 1
+fi
+git worktree unlock "$trees/next"
 cleanup --branch feature/done
 test -d "$trees/feature/done"
 cleanup --apply --branch feature/done
@@ -49,6 +56,12 @@ test -d "$trees/next"
 git remote add origin "$primary"
 git fetch -q origin
 git remote set-head origin main
+git update-ref refs/remotes/origin/stale main
+"$helper" cleanup-merged
+if ! git show-ref --verify --quiet refs/remotes/origin/stale; then
+  echo "Preview pruned a remote-tracking ref" >&2
+  exit 1
+fi
 "$helper" install-post-merge-hook
 git worktree add -qb other "$trees/other"
 git -C "$trees/other" commit -qm other --allow-empty
