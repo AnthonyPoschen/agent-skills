@@ -11,7 +11,7 @@
       "name": "apstack",
       "source": "./",
       "description": "Anthony Poschen's reusable agent skills: coding, frontend design, context management, git, release, writing, and more.",
-      "version": "2026.10.15"
+      "version": "2026.12.15"
     }
   ]
 }

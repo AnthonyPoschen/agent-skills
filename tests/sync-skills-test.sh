@@ -89,12 +89,20 @@ setup; repo_commit 'skill skills/gamma g'; run; run; s1=$(snap); run; run
 # 11 invalid repo skill is not written to box
 setup; run; repo_commit 'printf "no frontmatter\n" > skills/alpha/SKILL.md'; run
 grep -q '^name: alpha' box/alpha/SKILL.md && grep -q 'SKIP alpha' out && ok "invalid skill rejected before write" || bad "validate" "$(cat out)"
+setup; run; repo_commit 'skill skills/alpha "bad: description"'; run
+grep -q '^description: test$' box/alpha/SKILL.md && grep -q 'SKIP alpha' out && ok "malformed YAML rejected before write" || bad "malformed YAML" "$(cat out)"
 # 12 lock stops concurrent run
 setup; mkdir -p state; exec 8>state/state.lock; flock 8; run; rc=$?; exec 8>&-
 [[ $rc -ne 0 ]] && grep -q 'another sync' out && ok "lock blocks concurrent run" || bad "lock" "$(cat out)"
 
 # 13 skill merge: repo folds alpha+beta into a new parent in one commit
-setup; run; repo_commit 'git rm -rq skills/alpha skills/beta && skill skills/merged parent && mkdir -p skills/merged/references && echo ref > skills/merged/references/alpha.md'; run; run
+setup; run
+repo_commit 'git rm -rq skills/alpha skills/beta &&
+  skill skills/merged parent &&
+  mkdir -p skills/merged/references &&
+  echo ref > skills/merged/references/alpha.md &&
+  echo "[Alpha](references/alpha.md)" >> skills/merged/SKILL.md'
+run; run
 [[ ! -d box/alpha && ! -d box/beta && -f box/merged/references/alpha.md && $(prs) == 0 ]] && ! grep -qE '^FLAG' out \
   && ok "skill merge replaces old skills on box without PRs" || bad "skill merge" "$(cat out)"
 # 14 link script prunes links to merged-away skills, keeps foreign links

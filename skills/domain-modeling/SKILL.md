@@ -1,10 +1,10 @@
 ---
 name: domain-modeling
 description: >
-  Build and sharpen a project's domain model. Use when pinning down domain
-  terminology or ubiquitous language, recording an architectural decision, or
-  when another skill (for example grill-with-docs) needs to maintain the domain
-  model. Also use when the repo declares short living alignment docs under
+  Build and refine a project's domain model. Use for agreed domain
+  vocabulary, architecture decisions or design interviews with grill-with-docs.
+  For exploration of candidate terms alone use investigation.
+  Also use when the repo declares short living alignment docs under
   docs/agents/ that should stay current as terms and constraints crystallise.
 ---
 
@@ -61,6 +61,10 @@ When the user uses a term that conflicts with the existing language in
 X, but you seem to mean Y — which is it?"
 
 ### Sharpen fuzzy language
+
+For a request to explore terminology before choosing it, give `investigation`
+the user's examples. Use the distinctions it finds. Keep candidates out of
+the glossary until the project adopts them.
 
 When the user uses vague or overloaded terms, propose a precise canonical term.
 "You're saying 'account' — do you mean the Customer or the User? Those are

@@ -1,118 +1,71 @@
 ---
 name: skill-evaluation
 description: >
-  Use when adding, changing, comparing, or troubleshooting an agent skill and
-  you need evidence that it changes agent behaviour. Evaluate triggering and
-  task outcomes with realistic prompts, a shared rubric, and blinded review.
+  Test whether a skill, prompt or agent instruction changes behavior. Use
+  for outcome comparisons and activation checks after a meaningful edit
+  or a missed trigger. For creation or revision, start with skill-authoring.
+  Skip mechanical wording fixes.
 ---
 
-# Skill Evaluation
+# Skill evaluation
 
-Use this skill to decide whether a skill helps on real work. Do not judge a
-skill by how convincing its instructions sound or by an agent saying it followed
-them.
+Choose one question that can change a decision. A description can select
+the right task while the procedure gives a poor result. Test these separately.
 
-Use this skill for a new public skill, a meaningful change to an existing skill,
-or a skill that seems to trigger at the wrong time or produce poor work. Skip it
-for a small wording change unless the change has meaningful uncertainty or risk.
+## Check discovery
 
-## State The Question
+Use realistic requests without naming the skill. Include a common case,
+a case that needs the specialist guide, and a similar request that must
+skip it. For example, compare “Find out why saves fail” with “Fix failed
+saves”. Keep the same project context.
 
-Start with one question the evaluation can answer.
+Record the expected route first. Observe what loaded and when, including
+unnecessary guides. Distinguish an advertised skill from an opened one.
+If the host hides activation, report that gap. Selecting from a list tests
+the descriptions. Explicitly supplying a skill tests its instructions.
 
-Good questions:
+## Compare outcomes
 
-- Does this skill trigger for the writing tasks it claims to handle?
-- Does the new version produce clearer release notes than the old version?
-- Does this refactoring skill reduce unnecessary abstractions on a real task?
+1. Pick real tasks and inputs. Decide what result warrants the change,
+   what regressions rule it out and which runs are invalid before you start.
+   For a costly comparison, pilot the baseline first. If both versions
+   can pass without the skill, choose a more discriminating task.
+2. Compare the proposed change with the current version or no skill.
+   Hold the task, model, tools, permissions, budget and starting state
+   constant within each pair. For a bundled change, remove one disputed
+   instruction at a time when that could change the decision.
+3. Give each run an isolated copy and a natural request. Keep grading
+   criteria, other outputs and variant names out of its context. Use
+   [context-management](../context-management/SKILL.md) for independent
+   assignments. Repeat matched runs when variation could reverse the result.
+4. Inspect the resulting behavior and artifacts. Use direct checks first.
+   A check that rewards repeating the instructions tells you little.
+   Compare scope, correctness, unnecessary work and cost.
+5. Check available evidence from the authorized runs for missed instructions
+   and access to other variants. Keep missed activations in the overall
+   result. Report contaminated or excluded runs and the reason.
 
-Do not combine several unrelated questions in one evaluation.
+## Judge subjective differences
 
-## Evaluate Triggering Separately
+Write a short rubric before running the comparison. For a release note,
+check factual accuracy, the action readers need to take and what they can
+safely ignore. Hide the author, model, run names and branch names. Give
+the reviewer the same task and evidence for each output.
 
-Test the skill description with a small set of realistic prompts. Include both
-prompts that should trigger the skill and prompts that should not.
+For a close choice, reverse the order in a fresh review. Treat a winner
+that flips with order as a tie. Check whether extra length improved the
+answer. Show anonymized examples when the decision needs human judgment.
 
-For each prompt, record:
+## Decide
 
-- whether the skill should trigger;
-- whether it did trigger;
-- why the result was correct or incorrect.
+Report the question, baseline, checks, outcomes, variation and limits.
+Keep, revise or remove the change, or identify the missing evidence.
+Call a result inside the observed spread inconclusive. A single successful
+trial can demonstrate a capability. It cannot establish a reliable gain.
 
-Use substantive tasks. A trivial prompt may not activate a skill even when its
-description is correct, because the agent can solve it without specialised
-guidance.
-
-## Evaluate Behaviour On Real Tasks
-
-Compare candidates on the same task. A candidate can be the new skill, the old
-skill, a no skill baseline, or another proposed version.
-
-1. Pick a small number of realistic tasks. Prefer prior user requests, real
-   repository files, or representative changes over artificial prompts.
-2. Write one short shared rubric before running candidates. The rubric must
-   describe the outcome that matters, not the wording of the skill.
-3. Give every candidate the same task, inputs, constraints, and expected output
-   location. Use isolated workspaces when candidates write files.
-4. Save the produced artifacts and direct verification evidence.
-5. Hide candidate identities before judging the artifacts. Read the work and its
-   evidence, not an agent's summary of what it intended to do.
-6. Compare quality, correctness, scope, cost, and unnecessary work.
-
-For subjective work such as writing or design, include human judgment in the
-rubric. Do not pretend that word count or an automatic score can decide whether
-the work is good.
-
-## Write A Useful Rubric
-
-Keep the rubric short and specific to the task. Use observable criteria.
-
-For a technical writing skill, a rubric could check:
-
-- facts, paths, and symbols are correct;
-- the document has a clear purpose and structure;
-- language is plain and direct;
-- the text does not invent claims or add irrelevant detail.
-
-For a coding skill, a rubric could check:
-
-- the requested outcome works through the appropriate path;
-- the change stays in scope;
-- abstractions and tests follow the repository rules;
-- verification directly supports the claimed outcome.
-
-Avoid a rubric that rewards the skill for repeating its own instructions.
-
-## Judge The Result
-
-Compare candidates on more than the final text or diff:
-
-- **Outcome:** did the work solve the real task?
-- **Evidence:** did the candidate verify its claim directly?
-- **Scope:** did it avoid unrelated edits, scaffolding, and ceremony?
-- **Clarity:** is the result easier for a maintainer or user to understand?
-- **Cost:** did it take noticeably more time, tokens, files, or steps for no
-  meaningful improvement?
-
-Make one decision: keep the change, revise it, remove it, or gather more
-evidence. Do not treat a close or inconclusive result as a win.
-
-## Keep Only Durable Evidence
-
-Keep temporary workspaces, raw transcripts, and scratch artifacts out of normal
-commits. Commit a prompt and rubric only when they become a useful regression
-case for a public skill.
-
-When reporting results, state:
-
-- the question;
-- the tasks and rubric;
-- the candidates compared;
-- the observed result and evidence;
-- the decision and next step.
+Keep raw runs in scratch space. Save a prompt and rubric in the project
+only when they protect a recurring failure.
 
 ## Source
 
-This workflow is informed by pstack's
-[evaluation playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md),
-adapted to remain tool neutral and focused on small, useful comparisons.
+Adapted from Poteto’s [evaluation playbook](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/eval.md).

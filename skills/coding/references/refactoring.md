@@ -32,9 +32,8 @@ edit phase, not the end of the refactor.
 If the selected area is large, finish one coherent boundary through rewrite,
 then take the next boundary. Do not leave the request on a subtract-only tree.
 
-Commit between phases only when the user asked to land the refactor as
-separate commits. Those commits use the `git` skill's commit reference. Otherwise leave the
-working tree uncommitted until the user asks.
+After the completion check, [deliver the verified unit](../SKILL.md#deliver-a-verified-unit).
+Subtraction alone does not complete a refactor.
 
 ## Subtract Before You Rebuild
 
@@ -71,9 +70,8 @@ Apply these homes while rewriting. Do not restate them:
 
 - Apply Scope from `./principles.md`. If a local legacy pattern conflicts with
   standards, update the path needed for the requested change.
-- When a touched test fails or becomes awkward, what it protects and how it
-  proves that follow Tests in `./principles.md`. Whether it stays follows the
-  `test-audit` skill.
+- Apply [Test Decisions](../SKILL.md#test-decisions) to affected tests.
+  Identify any behavior the refactor broke before changing an assertion.
 - When moving or splitting code, use `./file-organization.md`.
 - Prefer tests or characterization checks before changing complex behavior.
 
@@ -85,6 +83,4 @@ Apply these homes while rewriting. Do not restate them:
   could not be established is documented.
 - Apply Review before done and Prove the outcome from `./principles.md`.
 - Tests cover the risk introduced by the rewrite and pass after the change,
-  except for pre-existing failures documented before editing. What a kept test
-  protects follows Tests in `./principles.md`. Whether a test is added or
-  removed follows the `test-audit` skill.
+  except for pre-existing failures documented before editing.

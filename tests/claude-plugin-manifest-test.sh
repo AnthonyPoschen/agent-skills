@@ -65,9 +65,22 @@ START="$ROOT/hooks/session-start.sh"
 CONTEXT="$ROOT/hooks/session-start-context.md"
 [ -f "$HOOKS" ] || { echo "FAIL missing hooks/hooks.json"; exit 1; }
 [ -x "$START" ] || { echo "FAIL hooks/session-start.sh is not executable"; exit 1; }
-[ -f "$CONTEXT" ] || { echo "FAIL missing hooks/session-start-context.md"; exit 1; }
-python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$HOOKS"
-hook_out=$("$START")
-printf '%s\n' "$hook_out" | grep -q '1% sure' || { echo "FAIL session-start hook did not print the skills-first reminder"; echo "$hook_out"; exit 1; }
-printf '%s\n' "$hook_out" | grep -q 'Skill tool' || { echo "FAIL session-start hook did not mention the Skill tool"; echo "$hook_out"; exit 1; }
+[ -s "$CONTEXT" ] || { echo "FAIL empty or missing session reminder"; exit 1; }
+startup_command=$(python3 - "$HOOKS" <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+groups = json.loads(Path(sys.argv[1]).read_text())["hooks"]["SessionStart"]
+for group in groups:
+    if re.search(group.get("matcher", ""), "startup"):
+        for hook in group["hooks"]:
+            if hook["type"] == "command" and "session-start.sh" in hook["command"]:
+                print(hook["command"])
+                sys.exit(0)
+sys.exit("FAIL session-start script is not registered for startup")
+PY
+)
+(cd "$T" && CLAUDE_PLUGIN_ROOT="$ROOT" sh -c "$startup_command") | cmp "$CONTEXT" -
 echo "PASS session-start hook"

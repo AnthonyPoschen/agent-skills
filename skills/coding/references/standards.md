@@ -96,9 +96,7 @@ translation, lifecycle, or other meaningful compression.
   [type-system-discipline](type-system-discipline.md) and the
   `test-behavior-not-implementation` skill.
 - A `HACK:` or `FIXME:` needs a linked issue, and lint rejects the bare ones.
-- When you'd write a comment, turn it into a type, test or lint rule instead.
-  Use the `encode-lessons` skill to pick the smallest guard, and
-  [no-comments](no-comments.md) to audit a diff.
-- Stock linters are only the baseline. Turn recurring patterns into custom
-  lint rules with the `lint-rules` skill.
+- For a reminder about a recurring mistake, apply
+  [Prevent Recurrence](../SKILL.md#prevent-recurrence).
+- [Audit comments in a diff](no-comments.md).
 - [Examples](../examples/comments.md)

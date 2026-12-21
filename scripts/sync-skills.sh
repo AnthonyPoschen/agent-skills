@@ -101,13 +101,8 @@ if [[ -f "$STATE_FILE" ]]; then
   while read -r k n h; do [[ "$k" == skill ]] && BASE[$n]="$h"; done < "$STATE_FILE"
 fi
 
-valid_skill() {   # SKILL.md with frontmatter carrying name + description
-  local f="$1/SKILL.md"
-  [[ -f "$f" ]] || { echo "missing SKILL.md in $1" >&2; return 1; }
-  [[ "$(head -n1 "$f")" == "---" ]] || { echo "$f: no frontmatter" >&2; return 1; }
-  awk 'NR>1&&/^---$/{e=1;exit} END{exit !e}' "$f" || { echo "$f: frontmatter not closed" >&2; return 1; }
-  awk 'NR>1&&/^---$/{exit} /^name:/{n=1} /^description:/{d=1} END{exit !(n&&d)}' "$f" \
-    || { echo "$f: frontmatter needs name and description" >&2; return 1; }
+valid_skill() {
+  python3 "$(dirname "$0")/validate-skills.py" --skill-dir "$1" >/dev/null
 }
 
 repo_validate() {   # npm run validate where the repo has it (links via temp dir)

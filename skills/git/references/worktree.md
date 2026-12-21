@@ -68,16 +68,17 @@ Treat a worktree as the checkout for one branch for its full lifetime.
    worktree. If the worktree has local changes or diverged history, leave it
    intact and report the condition instead of stashing, resetting, rebasing, or
    forcing an update.
-3. When a branch is known to be merged, run the guarded cleanup immediately
-   from the primary checkout:
+3. Confirm the merged branch name from the merge or pull request. From the
+   primary checkout, clean up only that branch.
 
    ```text
-   <skill-path>/scripts/worktree-lifecycle.sh cleanup-merged --apply
+   <skill-path>/scripts/worktree-lifecycle.sh cleanup-merged --branch <branch-name> --apply
    ```
 
-   It fetches the default remote branch, removes only clean mirrored worktrees
-   whose branches are ancestors of that branch, and then deletes their merged
-   local branches. It never deletes remote branches.
+   The helper fetches the default remote branch and checks that it contains
+   the named branch. It removes the clean mirrored worktree and then deletes
+   its local branch. A newly created branch can also be an ancestor of the
+   base, so ancestry alone cannot identify which branch merged.
 4. When the user abandons an unmerged branch, remove its clean checkout from
    the primary checkout with
    `worktree-lifecycle.sh remove <branch-name>`. Keep the branch unless the
@@ -86,16 +87,24 @@ Treat a worktree as the checkout for one branch for its full lifetime.
    inspect with `git worktree list` and run `git worktree prune` only when the
    stale entries are understood.
 
-Run `worktree-lifecycle.sh cleanup-merged` without `--apply` to preview every
-candidate. Report skipped dirty, detached, non-mirrored, and unmerged worktrees
-so the user can decide their fate.
+For an inventory across locations, [audit all worktrees](worktree-cleanup.md).
+Use `worktree-lifecycle.sh cleanup-merged` without `--apply` to preview
+only mirrored branches against the locally known base. Confirm the branch
+and current merge evidence before applying cleanup. Both cleanup and
+explicit removal preserve worktrees with tracked changes, untracked or
+ignored files, or unreadable status. Explain each skipped checkout.
 
 ## Automate local merge cleanup
 
 When the user asks for automatic cleanup, run
-`worktree-lifecycle.sh install-post-merge-hook` from the primary checkout. The
-opt-in hook runs the same guarded merged-branch cleanup after a local merge or
-pull. It refuses to overwrite another hook. It needs Bash and Git.
+`worktree-lifecycle.sh install-post-merge-hook` from the primary checkout.
+The installer also upgrades earlier versions of this hook and refuses to
+overwrite a different hook. It needs Bash and Git.
+
+Set `WORKTREE_CLEANUP_BRANCH` for the individual merge or pull, for example
+`WORKTREE_CLEANUP_BRANCH=feature/search git pull --ff-only`. The hook checks
+that this operation brought the named branch into the current history, then
+runs the same guarded cleanup. Without a name it leaves every worktree intact.
 
 Hosted Git providers cannot run a command on this machine when a pull request is
 merged remotely. When an agent learns about that merge, it must run the cleanup

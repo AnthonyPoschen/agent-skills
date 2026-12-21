@@ -4,8 +4,9 @@ description: >
   Create a project-local verification skill by reading the codebase. Use when
   the user asks to create a verification skill, a verification process, or a
   drive harness for a repo, or when a runnable app has no scripted way to
-  launch, drive, and prove its UI, CLI, or service behavior. Writes or extends
-  that project's verify skill and its feature map.
+  launch, drive, and prove its UI, CLI, or service behavior. Use
+  maintain-verification-skill to extend, audit or repair an existing skill.
+  Use scripted-verification for repeatable checks and eyes-on for visual proof.
 ---
 
 # Create a verification skill
@@ -30,7 +31,8 @@ Answer these from the codebase. Ask the user only what the repo cannot show.
 - **Isolate.** Whether two instances can run at once. When they cannot, the generated skill refuses to drive a second copy of that shared instance.
 - **Home.** The directory where this repo keeps skills. When it has none, use `.agents/skills/`.
 
-When a verification skill already exists, extend it. One skill per app.
+Keep one verification skill per app. An existing skill and its feature map
+belong to [maintenance](../maintain-verification-skill/SKILL.md).
 
 For terminal or native-window drives, follow [terminal lifecycle](references/terminal-lifecycle.md).
 
@@ -47,7 +49,11 @@ Ground every section in the interview. Leave no placeholder.
 - **Drive.** Real selectors and commands from this repo. Prefer accessible names, data attributes, prompt strings, and route paths.
 - **Evidence.** Where proof goes. The proof standards are the feature-map contract. When a person can see the surface, the look is the `eyes-on` skill. The map still owns the drive.
 - **Cleanup.** Stop what this run started. Kill the process you started, not every process with that name. Proof files stay at the named path.
-- **Helpers.** Every script the skill ships is executable, and the skill body shows the command.
+- **Helpers.** Reuse the project's commands first. Bundle repeated or fragile
+  deterministic steps in executable scripts. Give the command, inputs,
+  expected result and evidence path. Verify a success and a failure.
+  Keep [visual judgement](../eyes-on/SKILL.md) separate from capture and use
+  [scripted checks](../scripted-verification/SKILL.md) for measurable results.
 
 ## 3. Seed the feature map
 

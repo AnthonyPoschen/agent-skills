@@ -1,3 +1,8 @@
-The apstack plugin is enabled. Its skills are available through the Skill tool (slash commands use the `apstack:` prefix).
+Use the Skill tool to load requested skills and those that own the current
+decision. Check again when the decision changes. Respect manual-only skills.
+The apstack plugin uses the `apstack:` prefix.
 
-Before any task, check those skills. If one plausibly fits, invoke it before acting, even when you are only 1% sure, and name the skill you used. Invoke the skill so its current body loads; do not rely on a remembered copy.
+Try a targeted command before a large read. When permitted, use
+`apstack:context-management` to delegate independent investigations, substantial
+reviews and isolated edits to fresh subagents. The parent verifies results
+and owns delivery unless explicitly assigned.

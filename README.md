@@ -24,12 +24,15 @@ npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill investigation
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
+npx skills add anthonyposchen/agent-skills --skill skill-authoring
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
 npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
+npx skills add anthonyposchen/agent-skills --skill performance
 npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
@@ -41,30 +44,33 @@ npx skills add anthonyposchen/agent-skills --skill xlsx
 | --- | --- |
 | `act-within-scope` | Make reversible progress within scope without waiting on ordinary execution decisions. |
 | `coding` | Coding, refactor, review, debugging, and design-task guardrails for clean, idiomatic, maintainable code. Includes comment audits (no-comments) and type-system discipline. |
-| `context-management` | Keep large investigations and multi-phase work focused with targeted reads, compact handoffs, and bounded delegation. |
+| `context-management` | Choose targeted reads, commands or subagents. Assign limits, check evidence and keep one owner for delivery. |
 | `create-verification-skill` | Create a project-local verification skill and feature map to launch, drive, and prove UI, CLI, or service behavior. |
 | `build-files` | Build files: secure multi-stage Dockerfiles (scratch-first, non-root, Docker as CI source of truth) and Makefile targets that validate required variables. |
 | `docx` | Create or edit Word files (`.docx`, `.dotx`). Vendored Anthropic skill, Apache-2.0. |
 | `domain-modeling` | Sharpen domain terminology and ADRs; optionally refresh short living alignment docs when the repo declares them. |
 | `frontend-design` | Product-fit frontend design and implementation workflow for polished, usable web interfaces. |
-| `git` | Commits, worktrees, and releases: commit boundaries and messages, a mirrored worktree layout, and release notes, versions, and tags (CalVer when no convention exists). |
-| `encode-lessons` | Turn recurring corrections and preventable mistakes into the smallest durable guard. Capture one verified lesson, or refresh existing lessons for staleness. |
-| `handoff` | Brief a fresh agent or cloud agent with a short pointer-first handoff, or resume only the named handoff. |
+| `git` | Manage commits, worktrees, release notes, versions and tags. The parent commits each independently verified unit locally unless user or project instructions specify otherwise. |
+| `encode-lessons` | Choose the strongest reliable safeguard and make the right path easy to find. Investigate repeated violations and reassess stale rules and guidance. |
+| `handoff` | Transfer work to another session with a short brief or resume a named handoff. |
 | `experience-first` | Keep product, interface, and API decisions focused on the consumer's core workflow. |
 | `eyes-on` | Look at a rendered change the way a person would before calling it done; save and read screenshots of the running surface. |
 | `flux` | FluxCD GitOps: GitHub Actions to GHCR image automation (tags, policies, rollout diagnostics) and Kustomize base/overlay repo layouts. |
 | `grill-with-docs` | Relentless design interview that drives domain-modeling so GLOSSARY.md/ADRs (and declared living shorts) stay current. |
 | `renderdoc-gpu-debug` | **Manual only** (`/renderdoc-gpu-debug`). Vulkan frame capture and shader, pipeline, and pixel-history debugging with RenderDoc and `rdc-cli`. Capture and replay run only on zanven-pc (RTX 4070). |
 | `security-audit` | **Manual only** (`/security-audit`). Vendored Cloudflare six-phase security audit; agents must not auto-load it. |
-| `in-your-own-words` | Restate the user goal, problem, constraints, and done check in plain words before non-trivial work. |
-| `lint-rules` | Shared custom lint rules for Go, Rust, Kubernetes and CSS, each with a failing example, plus how to write and contribute new ones. |
+| `in-your-own-words` | Restate the user goal, problem, constraints and done check on request or when intent is unclear. |
+| `investigation` | Explain current behavior, trace a decision, test an assumption or diagnose a live symptom or saved trace. Stop at findings for a read-only request. |
+| `lint-rules` | Select and verify static checks, from compiler settings to custom rules. Includes Go, Rust, Kubernetes and CSS examples with fixtures and CI guidance. |
 | `maintain-verification-skill` | Keep a project's verification skill and feature map honest with a source pass and one live drive. |
+| `performance` | Check benchmark claims, locate measured costs and optimize one bottleneck or iterate toward a target. |
 | `scripted-verification` | Turn repeated agent judgement into deterministic PASS, FAIL, or UNSURE scripts with exit codes and evidence on disk. |
-| `skill-evaluation` | Evidence based comparison of agent skill triggering and task outcomes using realistic prompts and blinded review. |
+| `skill-authoring` | Create or improve a skill, route work to existing guides and audit duplicated instructions. |
+| `skill-evaluation` | Check discovery separately from task outcomes with matched trials and blinded review. |
 | `writing` | Prose for people: ASD-STE100 Simplified Technical English for every reply, plus plain English guidance for docs, READMEs, RFCs, PR descriptions, and release notes. |
-| `test-behavior-not-implementation` | Call code as its users do and assert the exact result they see; reject loose or call-only assertions. |
+| `test-behavior-not-implementation` | Write assertions that catch distinct observable failures and survive refactoring. Identify checks that add no protection. |
 | `pdf` | Merge, split, fill forms, and extract from PDFs. Vendored Anthropic skill, Apache-2.0. |
-| `test-audit` | Decide whether a proposed or existing test should exist, and prune tests that do not protect a real contract. Delete tautologies that only restate the code. |
+| `test-audit` | Decide whether to add, keep, repair, replace, consolidate or delete tests. Verify that each contract stays covered before removing its last proof. |
 | `xlsx` | Spreadsheets and `.xlsx` formulas. Vendored Anthropic skill, Apache-2.0. |
 
 ## Install
@@ -96,12 +102,15 @@ npx skills add anthonyposchen/agent-skills --skill grill-with-docs
 npx skills add anthonyposchen/agent-skills --skill renderdoc-gpu-debug
 npx skills add anthonyposchen/agent-skills --skill security-audit
 npx skills add anthonyposchen/agent-skills --skill in-your-own-words
+npx skills add anthonyposchen/agent-skills --skill investigation
 npx skills add anthonyposchen/agent-skills --skill lint-rules
 npx skills add anthonyposchen/agent-skills --skill maintain-verification-skill
+npx skills add anthonyposchen/agent-skills --skill skill-authoring
 npx skills add anthonyposchen/agent-skills --skill skill-evaluation
 npx skills add anthonyposchen/agent-skills --skill writing
 npx skills add anthonyposchen/agent-skills --skill test-audit
 npx skills add anthonyposchen/agent-skills --skill test-behavior-not-implementation
+npx skills add anthonyposchen/agent-skills --skill performance
 npx skills add anthonyposchen/agent-skills --skill scripted-verification
 npx skills add anthonyposchen/agent-skills --skill pdf
 npx skills add anthonyposchen/agent-skills --skill xlsx
@@ -266,6 +275,7 @@ skills/
     references/
   context-management/
     SKILL.md
+    references/
   create-verification-skill/
     SKILL.md
     references/
@@ -283,6 +293,7 @@ skills/
     ADR-FORMAT.md
   frontend-design/
     SKILL.md
+    references/
   git/
     SKILL.md
     references/
@@ -295,6 +306,7 @@ skills/
     SKILL.md
   eyes-on/
     SKILL.md
+    references/
     scripts/
   flux/
     SKILL.md
@@ -311,9 +323,13 @@ skills/
     *.md reference files, validators, report-schema.json
   in-your-own-words/
     SKILL.md
+  investigation/
+    SKILL.md
+    references/
   lint-rules/
     SKILL.md
     CATALOG.md
+    references/
     rules/
     scripts/
   maintain-verification-skill/
@@ -328,9 +344,16 @@ skills/
   writing/
     SKILL.md
     references/
+  performance/
+    SKILL.md
+    references/
   scripted-verification/
     SKILL.md
+    references/
     scripts/
+  skill-authoring/
+    SKILL.md
+    references/
   skill-evaluation/
     SKILL.md
   xlsx/
@@ -359,8 +382,12 @@ Optional skill resources:
 
 1. Create `skills/<new-skill-name>/SKILL.md`.
 2. Use lowercase kebab-case for the folder and `name` field.
-3. Keep triggering context in the frontmatter `description`.
-4. Keep `SKILL.md` concise; move long details into `references/`.
+3. Keep triggering context in the frontmatter `description`. At a workflow
+   checkpoint, name the next skill and the evidence it needs.
+4. Keep shared decisions in `SKILL.md`. Link to each `references/*.md`
+   guide at the decision it supports. Prefer an existing command for
+   deterministic checks. Bundle a script for repeated or fragile steps
+   that need one. See the [skill rules](AGENTS.md#skill-rules).
 5. Link local agent skills:
 
 ```bash
@@ -371,10 +398,13 @@ The same command links each entry in `~/.agents/skills` into `~/.claude/skills`.
 A symlink there is updated. A real directory with the same name stays in place.
 Set `CLAUDE_SKILLS_DIR` empty to skip the Claude links.
 
-6. Run validation:
+6. Install the Python validation dependency in your development environment
+   and run validation. The sync script uses the same YAML parser.
 
 ```bash
+python3 -m pip install -r requirements-dev.txt
 npm run validate
+npm run test-skills
 ```
 
 ## Local Development

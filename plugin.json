@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apstack",
   "description": "Anthony Poschen's reusable agent skills: coding, frontend design, context management, git, release, writing, and more.",
-  "version": "2026.10.15",
+  "version": "2026.12.15",
   "author": {
     "name": "Anthony Poschen"
   },
