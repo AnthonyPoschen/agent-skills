@@ -82,3 +82,9 @@ are on `kustomize build` output of all six overlays.
 | Rule | Hits | Verdict |
 | --- | --- | --- |
 | crate-level `#![expect(clippy::too_many_lines, reason = "TODO(lint-2026-10-14): pedantic backlog")]` | 23 in genos-engine on 9 Nov 2026, unchanged since 14 Oct 2026 | Counts as a baseline and may only shrink. Count the attributes with the ratchet or grep in CI. `gpu.rs`, `lighting_cache.glsl`, and `lighting_gpu.rs` grew while these expects stayed. |
+
+## Verdicts, 2026-12-21
+
+| Rule | Hits | Verdict |
+| --- | --- | --- |
+| Stylelint CSS colour rule (`color-no-hex` / `color-named` / `function-disallowed-list` and related colour checks) | CI pass in `genos`, `anthonyposchen.com`, and `legacycranes` | Keep. All three active CSS repos have the rule wired in CI and pass. The rule checks plain CSS colour values (hex, named colours, and colour functions). It does not check Tailwind palette classes such as `@apply text-red-500`. Those classes were observed in `auosrs/src/index.css` and `htmx-learning/src/index.css`. |

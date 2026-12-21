@@ -38,6 +38,10 @@ quiet-output rule.
   Its lifecycle script is `<skill-path>/scripts/worktree-lifecycle.sh`.
   Clone into `~/git/<provider>/<user>/<repo>`; do not
   `gh repo fork --clone` into the current directory.
+  Before merging a pull request, fix or explicitly answer every automated
+  review finding, including Codex review comments. Confirm that every check
+  on the head commit is green, including standalone gates such as
+  `gate-knockout`. Do not treat an aggregate summary job as proof.
 - Changelogs, release notes, version selection, tags, or publishing: read
   [release](./references/release.md). It loads
   [CalVer](./references/calver.md) when needed.
