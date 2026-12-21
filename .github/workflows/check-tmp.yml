@@ -29,5 +29,5 @@ jobs:
           python-version: "3.12"
       - run: python3 -m pip install -r requirements-dev.txt
       - name: Link skills, validate, and run lint-rule shell suites
-        run: npm run link-skills && npm run validate && bash skills/lint-rules/scripts/test.sh && bash tests/claude-plugin-manifest-test.sh
+        run: npm run link-skills && npm run validate && bash skills/lint-rules/scripts/test.sh && bash tests/claude-plugin-manifest-test.sh && bash skills/eyes-on/tests/layout-verdict-test.sh
       - run: npm run test-skills

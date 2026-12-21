@@ -17,7 +17,11 @@ description: >
    report the blocker. Source and DOM checks cannot prove appearance.
 2. Click, type or submit as the user would. Loading the URL suffices only
    for a resting page. Record what you did.
-3. Save and open every image. Compare before and after in the same session
+3. For a URL, run `scripts/layout-verdict.mjs` first (see Layout verdict).
+   Fix every FAIL before you take pictures. It catches sideways scroll,
+   clipped text, and overlapping or off-screen controls without an image
+   round.
+4. Save and open every image. Compare before and after in the same session
    for loading, toggles, label changes and other responses to input.
    - [Browser capture](references/browser-capture.md) uses
      [see.mjs](scripts/see.mjs) for desktop and phone in light and dark.
@@ -25,6 +29,26 @@ description: >
    - For terminal or native windows, save a PNG with the computer-use tool.
      Follow the [terminal lifecycle](../create-verification-skill/references/terminal-lifecycle.md).
      Prove normal exit separately and close only windows or tabs this run owns.
+
+## Layout verdict
+
+```sh
+node ~/.agents/skills/eyes-on/scripts/layout-verdict.mjs \
+  --url 'http://127.0.0.1:PORT/path' \
+  --out "$(mktemp -d)"
+```
+
+Default viewports are `2560x1440`, `1440x900`, `390x844`, and `320x640`. Pass
+`--size` to use the project's own widths. It prints one line per viewport and
+one verdict line, and exits `0` PASS, `1` FAIL, `2` UNSURE (the page did not
+load), or `3` check error. Read `layout.json` only on FAIL or UNSURE. Use
+`--ignore CSS` for an element that clips or overlaps on purpose, and say why
+in the handoff.
+
+PASS does not replace the pictures. It covers only defects a script can
+measure. Alignment, fit, hierarchy, and colour still need your eyes. When a
+reviewer finds a layout defect by eye that this script missed, add a fixture
+to `tests/` for it.
 
 ## What you are judging
 
